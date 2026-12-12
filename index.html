@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EarnHub - Earn. Complete. Get Rewarded.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#172338;font-family:Arial,sans-serif}
+header{background:#10233f;color:white;padding:25px 20px;border-radius:0 0 22px 22px}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#40d69a}
+.balance{background:#203b5c;padding:20px;border-radius:16px;margin-top:22px}
+.balance small{color:#c5d4e5}
+.amount{font-size:30px;font-weight:bold;margin:8px 0}
+main{padding:18px;max-width:550px;margin:auto}
+h3{margin-top:25px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.actions button{background:white;border:1px solid #e3e9f0;padding:15px 5px;border-radius:13px;font-weight:bold;color:#10233f}
+.card{background:white;padding:17px;border-radius:15px;margin:12px 0;border:1px solid #e4eaf0}
+.card p{color:#718096;font-size:13px}
+.reward{color:#159866;font-weight:bold}
+button{cursor:pointer}
+.primary{background:#16a36a;color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:bold}
+nav{position:fixed;bottom:0;background:white;width:100%;display:flex;justify-content:space-around;padding:14px 3px;border-top:1px solid #ddd}
+nav button{border:0;background:white;color:#10233f;font-weight:bold}
+section{display:none;padding-bottom:75px}
+section.active{display:block}
+.notice{background:#fff4d8;padding:12px;border-radius:10px;font-size:12px;margin-top:15px}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:9px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Earn<span>Hub</span></div>
+<p>Earn. Complete. Get Rewarded.</p>
+<div class="balance">
+<small>Available demo balance</small>
+<div class="amount">₦12,500.00</div>
+<small>Pending: ₦2,000 | Lifetime: ₦18,500</small>
+</div>
+</header>
+<main>
+<section id="home" class="active">
+<h3>Welcome to EarnHub!</h3>
+<div class="actions">
+<button onclick="show('tasks')">📋<br>Tasks</button>
+<button onclick="show('wallet')">💳<br>Wallet</button>
+<button onclick="show('refer')">👥<br>Refer</button>
+</div>
+<h3>Recommended tasks</h3>
+<div id="recommended"></div>
+<div class="notice">Demo version: balances and rewards are illustrative, not real money.</div>
+</section>
+
+<section id="tasks">
+<h3>Available earning opportunities</h3>
+<div id="tasklist"></div>
+</section>
+
+<section id="wallet">
+<h3>My Wallet</h3>
+<div class="card">
+<p>Available demo balance</p>
+<div class="amount">₦12,500</div>
+<p>Pending rewards: ₦2,000</p>
+</div>
+<div class="card">
+<h3>Withdrawal details</h3>
+<label>Payment method</label>
+<select>
+<option>Bank transfer</option>
+<option>Mobile money</option>
+</select>
+<label>Country</label>
+<input placeholder="Your country">
+<label>Account holder</label>
+<input placeholder="Account name">
+<label>Account details</label>
+<input placeholder="Demo only - do not enter real details">
+<button class="primary" onclick="alert('Demo only. Payments are not connected yet.')">Request withdrawal</button>
+</div>
+</section>
+
+<section id="refer">
+<h3>Invite friends</h3>
+<div class="card">
+<p>Your referral code</p>
+<h2>EARN-ALEX</h2>
+<button class="primary" onclick="navigator.clipboard?.writeText('EARN-ALEX')">Copy code</button>
+<p>Rewards are only issued for genuine, verified referrals who complete qualifying activities.</p>
+</div>
+</section>
+
+<section id="profile">
+<h3>My Profile</h3>
+<div class="card">
+<p>Demo user: Alex Morgan</p>
+<label>Country</label>
+<input placeholder="Your country">
+<label>Preferred currency</label>
+<select>
+<option>NGN</option>
+<option>USD</option>
+<option>GBP</option>
+<option>GHS</option>
+<option>KES</option>
+</select>
+</div>
+</section>
+</main>
+
+<nav>
+<button onclick="show('home')">🏠<br>Home</button>
+<button onclick="show('tasks')">📋<br>Tasks</button>
+<button onclick="show('wallet')">💰<br>Wallet</button>
+<button onclick="show('refer')">👥<br>Refer</button>
+<button onclick="show('profile')">👤<br>Profile</button>
+</nav>
+
+<script>
+const tasks=[
+["Paid survey","Answer market research questions","₦500"],
+["Website testing","Test a website and share feedback","₦1,000"],
+["Micro jobs","Complete simple online assignments","₦750"],
+["Sponsored activity","Complete approved promotional activities","₦300"],
+["Freelance work","Complete a short transcription assignment","₦1,500"]
+];
+
+function makeTask(t){
+return `<div class="card">
+<b>${t[0]}</b>
+<p>${t[1]}</p>
+<div class="reward">${t[2]} sample reward</div>
+<br>
+<button class="primary" onclick="alert('Demo task only. No real payment is available.')">View task</button>
+</div>`;
+}
+
+document.getElementById('tasklist').innerHTML=tasks.map(makeTask).join('');
+document.getElementById('recommended').innerHTML=tasks.slice(0,2).map(makeTask).join('');
+
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
