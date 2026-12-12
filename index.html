@@ -6,41 +6,138 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EarnHub | Earn. Complete. Get Rewarded.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--navy:#101d3a;--green:#16b879;--bg:#f4f7fb;--muted:#718096}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#18243a}
-header{background:var(--navy);color:white;padding:20px}
-.brand{font-size:26px;font-weight:800}.brand span{color:var(--green)}
-header p{margin:5px 0;color:#d4deed;font-size:13px}
-main{max-width:900px;margin:22px auto;padding:0 14px}
-.card{background:white;padding:20px;border-radius:15px;margin-bottom:15px;box-shadow:0 4px 18px #14213b0d}
-h2{color:var(--navy);margin-top:0}
-input,select{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #dce3ed;border-radius:9px;font-size:15px}
-label{font-size:14px;font-weight:bold}
-button{border:0;border-radius:9px;padding:12px 16px;background:var(--green);color:white;font-weight:bold;font-size:14px;cursor:pointer}
-button:disabled{opacity:.5}
-.secondary{background:var(--navy)}
-.light{background:#eaf8f2;color:#087d50}
-.small{font-size:13px;color:var(--muted);line-height:1.6}
-.notice{padding:12px;border-radius:9px;background:#eef5ff;color:#23446c;font-size:14px;margin:12px 0}
-.error{background:#fff0f0;color:#a22}
-.success{background:#eaf8f2;color:#087d50}
-.hidden{display:none!important}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#f2f7fb;padding:17px;border-radius:12px;font-size:14px}
-.stat strong{display:block;font-size:21px;color:var(--green);margin-top:9px}
-.nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0 15px}
-.nav button{white-space:nowrap;background:#e5ebf3;color:var(--navy)}
-.nav button.active{background:var(--navy);color:white}
-.task{padding:15px 0;border-bottom:1px solid #edf0f5}
-.task:last-child{border:0}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.badge{font-size:11px;padding:5px 9px;background:#fff2d8;color:#875900;border-radius:20px}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-@media(max-width:520px){.stats{grid-template-columns:1fr}.row{align-items:flex-start;flex-direction:column}}
+:root {
+  --navy:#101d3a;
+  --green:#16b879;
+  --bg:#f4f7fb;
+  --muted:#718096;
+  --red:#c0392b;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:#18243a;
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:20px;
+}
+.brand { font-size:26px;font-weight:800; }
+.brand span { color:var(--green); }
+header p { margin:5px 0;color:#d4deed;font-size:13px; }
+main { max-width:950px;margin:22px auto;padding:0 14px; }
+.card {
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:15px;
+  box-shadow:0 4px 18px #14213b0d;
+}
+h2 { color:var(--navy);margin-top:0; }
+input,select {
+  width:100%;
+  padding:13px;
+  margin:7px 0 14px;
+  border:1px solid #dce3ed;
+  border-radius:9px;
+  font-size:15px;
+}
+label { font-size:14px;font-weight:bold; }
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 16px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+}
+button:disabled { opacity:.5;cursor:not-allowed; }
+.secondary { background:var(--navy); }
+.light { background:#eaf8f2;color:#087d50; }
+.hidden { display:none!important; }
+.small { font-size:13px;color:var(--muted);line-height:1.6; }
+.notice {
+  padding:12px;
+  border-radius:9px;
+  background:#eef5ff;
+  color:#23446c;
+  font-size:14px;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+.error { background:#fff0f0;color:#a22; }
+.success { background:#eaf8f2;color:#087d50; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.stat {
+  background:#f2f7fb;
+  padding:17px;
+  border-radius:12px;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.stat strong {
+  display:block;
+  font-size:21px;
+  color:var(--green);
+  margin-top:9px;
+}
+.nav {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:10px 0 15px;
+}
+.nav button {
+  white-space:nowrap;
+  background:#e5ebf3;
+  color:var(--navy);
+}
+.nav button.active { background:var(--navy);color:white; }
+.task { padding:15px 0;border-bottom:1px solid #edf0f5; }
+.task:last-child { border:0; }
+.row {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+.badge {
+  font-size:11px;
+  padding:5px 9px;
+  background:#fff2d8;
+  color:#875900;
+  border-radius:20px;
+}
+.member {
+  padding:13px 0;
+  border-bottom:1px solid #edf0f5;
+  overflow-wrap:anywhere;
+}
+.member:last-child { border:0; }
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+@media(max-width:520px) {
+  .stats { grid-template-columns:1fr; }
+  .row { align-items:flex-start;flex-direction:column; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -49,137 +146,178 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </header>
 
 <main>
+
 <div id="message" class="notice hidden"></div>
 
 <section id="authCard" class="card">
-<h2 id="authTitle">Create your EarnHub account</h2>
-<p class="small">Join EarnHub and explore online earning opportunities.</p>
+  <h2 id="authTitle">Create your EarnHub account</h2>
+  <p class="small">Join EarnHub and explore online earning opportunities.</p>
 
-<div id="nameField">
-<label>Full name</label>
-<input id="fullName" placeholder="Enter your full name">
-</div>
+  <div id="nameField">
+    <label>Full name</label>
+    <input id="fullName" placeholder="Enter your full name">
+  </div>
 
-<div id="countryField">
-<label>Country</label>
-<select id="country">
-<option value="">Choose your country</option>
-</select>
-</div>
+  <div id="countryField">
+    <label>Country</label>
+    <select id="country">
+      <option value="">Choose your country</option>
+    </select>
+  </div>
 
-<label>Email address</label>
-<input id="email" type="email" placeholder="Enter your email">
+  <label>Email address</label>
+  <input id="email" type="email" placeholder="Enter your email">
 
-<label>Password</label>
-<input id="password" type="password" placeholder="At least 6 characters">
+  <label>Password</label>
+  <input id="password" type="password" placeholder="At least 6 characters">
 
-<div class="row">
-<button id="submitBtn" onclick="handleAuth()">Create account</button>
-<button class="secondary" id="switchBtn" onclick="switchMode()">I already have an account</button>
-</div>
-<p><button class="light" onclick="forgotPassword()">Forgot password?</button></p>
+  <div class="row">
+    <button id="submitBtn" onclick="handleAuth()">Create account</button>
+    <button class="secondary" id="switchBtn" onclick="switchMode()">I already have an account</button>
+  </div>
+
+  <p><button class="light" onclick="forgotPassword()">Forgot password?</button></p>
 </section>
 
 <section id="dashboard" class="hidden">
-<div class="card">
-<h2>Welcome, <span id="userName">Member</span>!</h2>
-<p class="small" id="userEmail"></p>
-<div class="notice success">Your EarnHub account is connected.</div>
-</div>
 
-<nav class="nav">
-<button class="active" onclick="showSection('home',this)">Home</button>
-<button onclick="showSection('tasks',this)">Tasks</button>
-<button onclick="showSection('referrals',this)">Referrals</button>
-<button onclick="showSection('wallet',this)">Wallet</button>
-<button onclick="showSection('withdrawals',this)">Withdrawals</button>
-<button onclick="showSection('history',this)">History</button>
-<button onclick="showSection('profile',this)">Profile</button>
-</nav>
+  <div class="card">
+    <h2>Welcome, <span id="userName">Member</span>!</h2>
+    <p class="small" id="userEmail"></p>
+    <div class="notice success">Your EarnHub account is connected.</div>
+  </div>
 
-<section id="home" class="page">
-<div class="card">
-<h2>Your Overview</h2>
-<div class="stats">
-<div class="stat">Available balance<strong id="homeBalance">Loading...</strong></div>
-<div class="stat">Pending rewards<strong id="homePending">Loading...</strong></div>
-</div>
-<p class="small">Your dashboard shows your account and wallet information.</p>
-</div>
-<div class="card">
-<h2>Start earning</h2>
-<p class="small">Explore the available earning categories. Opportunities will appear when verified providers are connected.</p>
-<button onclick="showSection('tasks',document.querySelectorAll('.nav button')[1])">Explore tasks</button>
-</div>
-</section>
+  <nav class="nav">
+    <button class="active" onclick="showSection('home',this)">Home</button>
+    <button onclick="showSection('tasks',this)">Tasks</button>
+    <button onclick="showSection('referrals',this)">Referrals</button>
+    <button onclick="showSection('wallet',this)">Wallet</button>
+    <button onclick="showSection('withdrawals',this)">Withdrawals</button>
+    <button onclick="showSection('history',this)">History</button>
+    <button onclick="showSection('profile',this)">Profile</button>
+    <button id="adminNav" class="hidden" onclick="openAdmin(this)">Admin</button>
+  </nav>
 
-<section id="tasks" class="page hidden">
-<div class="card">
-<h2>Tasks & Opportunities</h2>
-<p class="small">EarnHub plans to offer verified opportunities from approved providers.</p>
-<div class="task"><div class="row"><strong>Online surveys</strong><span class="badge">Coming soon</span></div><p class="small">Answer surveys from approved research providers.</p></div>
-<div class="task"><div class="row"><strong>Microtasks</strong><span class="badge">Coming soon</span></div><p class="small">Complete simple online tasks.</p></div>
-<div class="task"><div class="row"><strong>Website testing</strong><span class="badge">Coming soon</span></div><p class="small">Test websites and provide feedback.</p></div>
-<div class="task"><div class="row"><strong>Sponsored activities</strong><span class="badge">Coming soon</span></div><p class="small">Participate in approved promotions.</p></div>
-<div class="task"><div class="row"><strong>Freelance tasks</strong><span class="badge">Coming soon</span></div><p class="small">Find small paid projects.</p></div>
-<p class="notice">No tasks are currently available. We will only display genuine, funded opportunities.</p>
-</div>
-</section>
+  <section id="home" class="page">
+    <div class="card">
+      <h2>Your Overview</h2>
+      <div class="stats">
+        <div class="stat">Available balance<strong id="homeBalance">Loading...</strong></div>
+        <div class="stat">Pending rewards<strong id="homePending">Loading...</strong></div>
+      </div>
+      <p class="small">Your dashboard shows your account and wallet information.</p>
+    </div>
 
-<section id="referrals" class="page hidden">
-<div class="card">
-<h2>Refer & Earn</h2>
-<p class="small">Your referral code:</p>
-<strong id="referralCode">Loading...</strong>
-<p class="small">Share your code with friends. Referral rewards are not active yet. Rewards will only be credited after a verified referral programme is introduced.</p>
-<button onclick="copyReferral()">Copy referral code</button>
-<p id="referralMessage" class="small"></p>
-</div>
-</section>
+    <div class="card">
+      <h2>Start earning</h2>
+      <p class="small">Explore the available earning categories. Opportunities will appear when verified providers are connected.</p>
+      <button onclick="showSection('tasks',document.querySelectorAll('.nav button')[1])">Explore tasks</button>
+    </div>
+  </section>
 
-<section id="wallet" class="page hidden">
-<div class="card">
-<h2>My Wallet</h2>
-<div class="stats">
-<div class="stat">Available balance<strong id="availableBalance">Loading...</strong></div>
-<div class="stat">Pending rewards<strong id="pendingBalance">Loading...</strong></div>
-</div>
-<p id="walletMessage" class="small">Connecting to wallet...</p>
-<p class="small">Balances are controlled by the secure EarnHub backend. No real earnings have been credited yet.</p>
-</div>
-</section>
+  <section id="tasks" class="page hidden">
+    <div class="card">
+      <h2>Tasks & Opportunities</h2>
+      <p class="small">EarnHub plans to offer verified opportunities from approved providers.</p>
 
-<section id="withdrawals" class="page hidden">
-<div class="card">
-<h2>Withdrawals</h2>
-<p class="small">Withdrawal requests will be available after payment providers and secure transaction processing are connected.</p>
-<label>Withdrawal method</label>
-<select disabled><option>Select payment method</option><option>Bank transfer</option><option>Mobile money</option></select>
-<label>Amount</label>
-<input type="number" disabled placeholder="Enter amount">
-<button disabled>Request withdrawal</button>
-<div class="notice">Withdrawals are not active yet. Do not send payment details until the official withdrawal system is ready.</div>
-</div>
-</section>
+      <div class="task"><div class="row"><strong>Online surveys</strong><span class="badge">Coming soon</span></div><p class="small">Answer surveys from approved research providers.</p></div>
+      <div class="task"><div class="row"><strong>Microtasks</strong><span class="badge">Coming soon</span></div><p class="small">Complete simple online tasks.</p></div>
+      <div class="task"><div class="row"><strong>Website testing</strong><span class="badge">Coming soon</span></div><p class="small">Test websites and provide feedback.</p></div>
+      <div class="task"><div class="row"><strong>Sponsored activities</strong><span class="badge">Coming soon</span></div><p class="small">Participate in approved promotions.</p></div>
+      <div class="task"><div class="row"><strong>Freelance tasks</strong><span class="badge">Coming soon</span></div><p class="small">Find small paid projects.</p></div>
 
-<section id="history" class="page hidden">
-<div class="card">
-<h2>Transaction History</h2>
-<p class="small">Your verified earnings and withdrawals will appear here when the secure transaction system is connected.</p>
-<div class="notice">No transaction history is available yet.</div>
-</div>
-</section>
+      <p class="notice">No tasks are currently available. We will only display genuine, funded opportunities.</p>
+    </div>
+  </section>
 
-<section id="profile" class="page hidden">
-<div class="card">
-<h2>My Profile</h2>
-<p><strong>Full name:</strong> <span id="profileName"></span></p>
-<p><strong>Email:</strong> <span id="profileEmail"></span></p>
-<p><strong>Country:</strong> <span id="profileCountry"></span></p>
-<p class="small">Your account is currently in testing mode.</p>
-<button class="secondary" onclick="logout()">Log out</button>
-</div>
-</section>
+  <section id="referrals" class="page hidden">
+    <div class="card">
+      <h2>Refer & Earn</h2>
+      <p class="small">Your referral code:</p>
+      <strong id="referralCode">Loading...</strong>
+      <p class="small">Referral rewards are not active yet. Rewards will only be credited after a verified referral programme is introduced.</p>
+      <button onclick="copyReferral()">Copy referral code</button>
+      <p id="referralMessage" class="small"></p>
+    </div>
+  </section>
+
+  <section id="wallet" class="page hidden">
+    <div class="card">
+      <h2>My Wallet</h2>
+      <div class="stats">
+        <div class="stat">Available balance<strong id="availableBalance">Loading...</strong></div>
+        <div class="stat">Pending rewards<strong id="pendingBalance">Loading...</strong></div>
+      </div>
+      <p id="walletMessage" class="small">Connecting to wallet...</p>
+      <p class="small">Balances are controlled by the secure EarnHub backend. No real earnings have been credited yet.</p>
+    </div>
+  </section>
+
+  <section id="withdrawals" class="page hidden">
+    <div class="card">
+      <h2>Withdrawals</h2>
+      <p class="small">Withdrawal requests will be available after payment providers and secure transaction processing are connected.</p>
+      <label>Withdrawal method</label>
+      <select disabled><option>Select payment method</option><option>Bank transfer</option><option>Mobile money</option></select>
+      <label>Amount</label>
+      <input type="number" disabled placeholder="Enter amount">
+      <button disabled>Request withdrawal</button>
+      <div class="notice">Withdrawals are not active yet. Do not send payment details until the official withdrawal system is ready.</div>
+    </div>
+  </section>
+
+  <section id="history" class="page hidden">
+    <div class="card">
+      <h2>Transaction History</h2>
+      <p class="small">Your verified earnings and withdrawals will appear here when the secure transaction system is connected.</p>
+      <div class="notice">No transaction history is available yet.</div>
+    </div>
+  </section>
+
+  <section id="profile" class="page hidden">
+    <div class="card">
+      <h2>My Profile</h2>
+      <p><strong>Full name:</strong> <span id="profileName"></span></p>
+      <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+      <p><strong>Country:</strong> <span id="profileCountry"></span></p>
+      <p class="small">Your account is currently in testing mode.</p>
+      <button class="secondary" onclick="logout()">Log out</button>
+    </div>
+  </section>
+
+  <section id="admin" class="page hidden">
+    <div class="card">
+      <h2>EarnHub Admin Dashboard</h2>
+      <p class="small">Owner control panel</p>
+
+      <div class="notice success" id="adminOwner">Owner access verified.</div>
+
+      <button id="refreshAdminBtn" onclick="loadAdminData()">Refresh Dashboard</button>
+
+      <div id="adminMessage" class="notice">Admin data has not been loaded yet.</div>
+
+      <div class="stats">
+        <div class="stat">Registered profiles<strong id="adminTotalUsers">—</strong></div>
+        <div class="stat">Wallet records<strong id="adminTotalWallets">—</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Registered Members</h2>
+      <div id="adminUsers" class="small">No data loaded.</div>
+    </div>
+
+    <div class="card">
+      <h2>Wallet Overview</h2>
+      <div id="adminWallets" class="small">No data loaded.</div>
+    </div>
+
+    <div class="card">
+      <h2>Platform Management</h2>
+      <p class="small">Task publishing, reward approvals, referral payments and withdrawals are not enabled yet. They require verified providers and secure transaction workflows.</p>
+    </div>
+  </section>
+
 </section>
 </main>
 
@@ -188,10 +326,18 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <script>
 const SUPABASE_URL = "https://ezjsnwqvuitznxgqlgxf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_4UuQ0hceB7yO4hr3ckaCYw_L6vxd3SA";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const OWNER_EMAIL = "isaacdunmola@gmail.com";
+const OWNER_ROLE = "owner";
 
 let mode = "signup";
 let currentUser = null;
+let isOwner = false;
 
 const countries = [
 "Afghanistan","Albania","Algeria","Andorra","Angola","Argentina","Australia",
@@ -213,205 +359,260 @@ const countries = [
 "Vietnam","Yemen","Zambia","Zimbabwe"
 ];
 
-countries.forEach(c=>{
-  const o=document.createElement("option");
-  o.value=c;o.textContent=c;
-  document.getElementById("country").appendChild(o);
+countries.forEach(countryName => {
+  const option = document.createElement("option");
+  option.value = countryName;
+  option.textContent = countryName;
+  document.getElementById("country").appendChild(option);
 });
 
-function showMessage(text,type="notice"){
-  const box=document.getElementById("message");
-  box.textContent=text;
-  box.className="notice "+type;
+function showMessage(message, type = "notice") {
+  const box = document.getElementById("message");
+  box.textContent = message;
+  box.className = "notice " + type;
 }
 
-function switchMode(){
-  mode=mode==="signup"?"login":"signup";
-  document.getElementById("authTitle").textContent=mode==="signup"?"Create your EarnHub account":"Log in to EarnHub";
-  document.getElementById("submitBtn").textContent=mode==="signup"?"Create account":"Log in";
-  document.getElementById("switchBtn").textContent=mode==="signup"?"I already have an account":"Create a new account";
-  document.getElementById("nameField").classList.toggle("hidden",mode==="login");
-  document.getElementById("countryField").classList.toggle("hidden",mode==="login");
+function switchMode() {
+  mode = mode === "signup" ? "login" : "signup";
+
+  document.getElementById("authTitle").textContent =
+    mode === "signup" ? "Create your EarnHub account" : "Log in to EarnHub";
+
+  document.getElementById("submitBtn").textContent =
+    mode === "signup" ? "Create account" : "Log in";
+
+  document.getElementById("switchBtn").textContent =
+    mode === "signup" ? "I already have an account" : "Create a new account";
+
+  document.getElementById("nameField").classList.toggle("hidden", mode === "login");
+  document.getElementById("countryField").classList.toggle("hidden", mode === "login");
 }
 
-function formatMoney(amount,currency){
-  const code=currency||"USD";
-  try{
-    return new Intl.NumberFormat("en",{style:"currency",currency:code}).format(Number(amount||0));
-  }catch{
-    return code+" "+Number(amount||0).toFixed(2);
+function formatMoney(amount, currency) {
+  const code = currency || "USD";
+
+  try {
+    return new Intl.NumberFormat("en", {
+      style: "currency",
+      currency: code
+    }).format(Number(amount || 0));
+  } catch {
+    return code + " " + Number(amount || 0).toFixed(2);
   }
 }
 
-async function saveProfile(user){
-  const {error}=await db.from("profiles").update({
-    full_name:user.user_metadata?.full_name||"",
-    country:user.user_metadata?.country||""
-  }).eq("id",user.id);
-  if(error) console.error("Profile update:",error.message);
+async function saveProfile(user) {
+  const { error } = await db.from("profiles").update({
+    full_name: user.user_metadata?.full_name || "",
+    country: user.user_metadata?.country || ""
+  }).eq("id", user.id);
+
+  if (error) console.error("Profile update:", error.message);
 }
 
-async function loadWallet(user){
-  const available=document.getElementById("availableBalance");
-  const pending=document.getElementById("pendingBalance");
-  const message=document.getElementById("walletMessage");
+async function loadWallet(user) {
+  const available = document.getElementById("availableBalance");
+  const pending = document.getElementById("pendingBalance");
+  const message = document.getElementById("walletMessage");
 
-  available.textContent="Checking...";
-  pending.textContent="Checking...";
-  message.textContent="Connecting to wallet...";
+  available.textContent = "Checking...";
+  pending.textContent = "Checking...";
+  message.textContent = "Connecting to wallet...";
 
-  const {data,error}=await db.from("wallets")
+  const { data, error } = await db.from("wallets")
     .select("available_balance,pending_balance,currency")
-    .eq("user_id",user.id)
+    .eq("user_id", user.id)
     .maybeSingle();
 
-  if(error){
-    available.textContent="Unavailable";
-    pending.textContent="Unavailable";
-    message.textContent="Wallet error: "+error.message;
+  if (error) {
+    available.textContent = "Unavailable";
+    pending.textContent = "Unavailable";
+    message.textContent = "Wallet error: " + error.message;
     return;
   }
 
-  if(!data){
-    available.textContent="Unavailable";
-    pending.textContent="Unavailable";
-    message.textContent="No wallet record found for this account.";
+  if (!data) {
+    available.textContent = "Unavailable";
+    pending.textContent = "Unavailable";
+    message.textContent = "No wallet record found for this account.";
     return;
   }
 
-  const a=formatMoney(data.available_balance,data.currency);
-  const p=formatMoney(data.pending_balance,data.currency);
+  const availableAmount = formatMoney(data.available_balance, data.currency);
+  const pendingAmount = formatMoney(data.pending_balance, data.currency);
 
-  available.textContent=a;
-  pending.textContent=p;
-  document.getElementById("homeBalance").textContent=a;
-  document.getElementById("homePending").textContent=p;
-  message.textContent="Wallet connected successfully. No real earnings have been credited yet.";
+  available.textContent = availableAmount;
+  pending.textContent = pendingAmount;
+  document.getElementById("homeBalance").textContent = availableAmount;
+  document.getElementById("homePending").textContent = pendingAmount;
+
+  message.textContent = "Wallet connected successfully. No real earnings have been credited yet.";
 }
 
-async function handleAuth(){
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  const fullName=document.getElementById("fullName").value.trim();
-  const country=document.getElementById("country").value;
-  const button=document.getElementById("submitBtn");
+function checkOwner(user) {
+  return (
+    user.email?.toLowerCase() === OWNER_EMAIL &&
+    user.app_metadata?.role === OWNER_ROLE
+  );
+}
 
-  if(!email||!password){
-    showMessage("Enter your email and password.","error");return;
-  }
-  if(password.length<6){
-    showMessage("Password must contain at least 6 characters.","error");return;
-  }
-  if(mode==="signup"&&(!fullName||!country)){
-    showMessage("Enter your name and select your country.","error");return;
+async function handleAuth() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const fullName = document.getElementById("fullName").value.trim();
+  const country = document.getElementById("country").value;
+  const button = document.getElementById("submitBtn");
+
+  if (!email || !password) {
+    showMessage("Enter your email and password.", "error");
+    return;
   }
 
-  button.disabled=true;
-  button.textContent="Please wait...";
+  if (password.length < 6) {
+    showMessage("Password must contain at least 6 characters.", "error");
+    return;
+  }
 
-  try{
-    if(mode==="signup"){
-      const {data,error}=await db.auth.signUp({
-        email,password,
-        options:{
-          data:{full_name:fullName,country},
-          emailRedirectTo:window.location.origin+window.location.pathname
+  if (mode === "signup" && (!fullName || !country)) {
+    showMessage("Enter your name and select your country.", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Please wait...";
+
+  try {
+    if (mode === "signup") {
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName, country },
+          emailRedirectTo: window.location.origin + window.location.pathname
         }
       });
-      if(error)throw error;
 
-      if(data.session&&data.user){
+      if (error) throw error;
+
+      if (data.session && data.user) {
         await saveProfile(data.user);
         await loadDashboard(data.user);
-        showMessage("Your account has been created!","success");
-      }else{
-        showMessage("Registration received. Verify your email, then log in.","success");
+        showMessage("Your account has been created!", "success");
+      } else {
+        showMessage("Registration received. Verify your email, then log in.", "success");
       }
-    }else{
-      const {data,error}=await db.auth.signInWithPassword({email,password});
-      if(error)throw error;
+    } else {
+      const { data, error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
       await saveProfile(data.user);
       await loadDashboard(data.user);
-      showMessage("Login successful!","success");
+      showMessage("Login successful!", "success");
     }
-  }catch(error){
-    showMessage(error.message||"Something went wrong.","error");
-  }finally{
-    button.disabled=false;
-    button.textContent=mode==="signup"?"Create account":"Log in";
+  } catch (error) {
+    showMessage(error.message || "Something went wrong.", "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = mode === "signup" ? "Create account" : "Log in";
   }
 }
 
-async function forgotPassword(){
-  const email=document.getElementById("email").value.trim();
-  if(!email){showMessage("Enter your email address first.","error");return;}
+async function forgotPassword() {
+  const email = document.getElementById("email").value.trim();
 
-  const {error}=await db.auth.resetPasswordForEmail(email,{
-    redirectTo:window.location.origin+window.location.pathname
+  if (!email) {
+    showMessage("Enter your email address first.", "error");
+    return;
+  }
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
   });
-  if(error)showMessage(error.message,"error");
-  else showMessage("If an account exists, a password reset link will be sent.","success");
+
+  if (error) showMessage(error.message, "error");
+  else showMessage("If an account exists, a password reset link will be sent.", "success");
 }
 
-async function loadDashboard(user){
-  if(!user)return;
-  currentUser=user;
+async function loadDashboard(user) {
+  if (!user) return;
 
-  const name=user.user_metadata?.full_name||user.email?.split("@")[0]||"Member";
-  const country=user.user_metadata?.country||"Not provided";
+  currentUser = user;
+  isOwner = checkOwner(user);
 
-  document.getElementById("userName").textContent=name;
-  document.getElementById("userEmail").textContent=user.email||"";
-  document.getElementById("profileName").textContent=name;
-  document.getElementById("profileEmail").textContent=user.email||"";
-  document.getElementById("profileCountry").textContent=country;
-  document.getElementById("referralCode").textContent=user.id.slice(0,8).toUpperCase();
+  const name = user.user_metadata?.full_name ||
+    user.email?.split("@")[0] || "Member";
+
+  const country = user.user_metadata?.country || "Not provided";
+
+  document.getElementById("userName").textContent = name;
+  document.getElementById("userEmail").textContent = user.email || "";
+  document.getElementById("profileName").textContent = name;
+  document.getElementById("profileEmail").textContent = user.email || "";
+  document.getElementById("profileCountry").textContent = country;
+  document.getElementById("referralCode").textContent =
+    user.id.slice(0, 8).toUpperCase();
+
+  document.getElementById("adminNav").classList.toggle("hidden", !isOwner);
 
   document.getElementById("authCard").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
 
   await loadWallet(user);
-  showSection("home",document.querySelector(".nav button"));
+  showSection("home", document.querySelector(".nav button"));
 }
 
-function showSection(section,button){
-  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+function showSection(section, button) {
+  if (section === "admin" && !isOwner) {
+    showMessage("You are not authorized to access the Admin Dashboard.", "error");
+    return;
+  }
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.add("hidden");
+  });
+
   document.getElementById(section).classList.remove("hidden");
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-  if(button)button.classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(navButton => {
+    navButton.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
 }
 
-async function copyReferral(){
-  const code=document.getElementById("referralCode").textContent;
-  try{
-    await navigator.clipboard.writeText(code);
-    document.getElementById("referralMessage").textContent="Code copied.";
-  }catch{
-    document.getElementById("referralMessage").textContent="Your code is: "+code;
+function openAdmin(button) {
+  if (!isOwner) {
+    showMessage("Owner access required.", "error");
+    return;
   }
+
+  showSection("admin", button);
+  loadAdminData();
 }
 
-async function logout(){
-  const {error}=await db.auth.signOut();
-  if(error){showMessage(error.message,"error");return;}
-
-  currentUser=null;
-  document.getElementById("dashboard").classList.add("hidden");
-  document.getElementById("authCard").classList.remove("hidden");
-  document.getElementById("password").value="";
-  showMessage("You have logged out successfully.","success");
-}
-
-async function startApp(){
-  const {data,error}=await db.auth.getSession();
-  if(error){showMessage(error.message,"error");return;}
-  if(data.session){
-    await saveProfile(data.session.user);
-    await loadDashboard(data.session.user);
+async function loadAdminData() {
+  if (!currentUser || !isOwner) {
+    document.getElementById("adminMessage").textContent =
+      "Owner access required.";
+    return;
   }
-}
 
-startApp();
-</script>
-</body>
-</html>
+  const button = document.getElementById("refreshAdminBtn");
+  const message = document.getElementById("adminMessage");
+
+  button.disabled = true;
+  button.textContent = "Loading...";
+  message.textContent = "Connecting to secure admin service...";
+
+  try {
+    const { data, error } = await db.functions.invoke("earnhub-admin", {
+      body: {}
+    });
+
+    if (error) throw error;
+    if (!data || !data.success) {
+      throw new Error(data?.error || "Unable to load admin infor
