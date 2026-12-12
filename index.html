@@ -4,38 +4,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EarnHub - Earn. Complete. Get Rewarded.</title>
+<title>EarnHub | Earn. Complete. Get Rewarded.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#101d3a;--green:#16b879;--bg:#f4f7fb;--muted:#718096}
+:root {
+  --navy:#101d3a;
+  --green:#16b879;
+  --bg:#f4f7fb;
+  --muted:#718096;
+}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#18243a}
-header{background:var(--navy);color:white;padding:20px}
-.brand{font-size:24px;font-weight:800}
+header{background:var(--navy);color:white;padding:22px}
+.brand{font-size:26px;font-weight:800}
 .brand span{color:var(--green)}
 header p{margin:6px 0 0;color:#d4deed;font-size:13px}
-main{max-width:850px;margin:24px auto;padding:0 15px}
-.card{background:white;padding:22px;border-radius:16px;margin-bottom:16px;box-shadow:0 4px 18px #14213b0d}
+main{max-width:850px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:17px;box-shadow:0 4px 18px #14213b0d}
 h2{margin-top:0;color:var(--navy)}
-input{width:100%;padding:14px;margin:7px 0 12px;border:1px solid #dce3ed;border-radius:9px;font-size:15px}
+input,select{width:100%;padding:14px;margin:7px 0 14px;border:1px solid #dce3ed;border-radius:9px;font-size:15px;background:white}
+label{font-size:14px;font-weight:600}
 button{border:0;border-radius:9px;padding:13px 17px;background:var(--green);color:white;font-weight:bold;font-size:15px;cursor:pointer}
+button:disabled{opacity:.6}
 button.secondary{background:var(--navy)}
 button.light{background:#eaf8f2;color:#087d50}
 .actions{display:flex;gap:9px;flex-wrap:wrap}
-.small{font-size:13px;color:var(--muted)}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
 .notice{padding:12px;border-radius:9px;background:#eef5ff;color:#23446c;font-size:14px;margin:12px 0}
 .error{background:#fff0f0;color:#a22}
 .success{background:#eaf8f2;color:#087d50}
 .hidden{display:none!important}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#f2f7fb;padding:15px;border-radius:12px}
+.stat{background:#f2f7fb;padding:15px;border-radius:12px;font-size:14px}
 .stat strong{display:block;font-size:20px;color:var(--green);margin-top:8px}
-.task{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #edf0f5;padding:13px 0}
+.task{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #edf0f5;padding:14px 0}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 @media(max-width:520px){.stats{grid-template-columns:1fr}.task{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
+
 <header>
   <div class="brand">Earn<span>Hub</span></div>
   <p>Earn. Complete. Get Rewarded.</p>
@@ -46,52 +54,270 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 
   <section id="authCard" class="card">
     <h2 id="authTitle">Create your EarnHub account</h2>
-    <p class="small">Join EarnHub and explore available earning opportunities.</p>
+    <p class="small">Join EarnHub and explore online earning opportunities.</p>
 
     <div id="nameField">
       <label>Full name</label>
       <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
     </div>
 
-    <label>Email address</label>
-    <input id="email" type="email" placeholder="Enter your email" autocomplete="email">
+    <div id="countryField">
+      <label>Select your country</label>
+      <select id="country">
+        <option value="">Choose your country</option>
+        <option>Afghanistan</option>
+        <option>Albania</option>
+        <option>Algeria</option>
+        <option>Andorra</option>
+        <option>Angola</option>
+        <option>Antigua and Barbuda</option>
+        <option>Argentina</option>
+        <option>Armenia</option>
+        <option>Australia</option>
+        <option>Austria</option>
+        <option>Azerbaijan</option>
+        <option>Bahamas</option>
+        <option>Bahrain</option>
+        <option>Bangladesh</option>
+        <option>Barbados</option>
+        <option>Belarus</option>
+        <option>Belgium</option>
+        <option>Belize</option>
+        <option>Benin</option>
+        <option>Bhutan</option>
+        <option>Bolivia</option>
+        <option>Bosnia and Herzegovina</option>
+        <option>Botswana</option>
+        <option>Brazil</option>
+        <option>Brunei</option>
+        <option>Bulgaria</option>
+        <option>Burkina Faso</option>
+        <option>Burundi</option>
+        <option>Cabo Verde</option>
+        <option>Cambodia</option>
+        <option>Cameroon</option>
+        <option>Canada</option>
+        <option>Central African Republic</option>
+        <option>Chad</option>
+        <option>Chile</option>
+        <option>China</option>
+        <option>Colombia</option>
+        <option>Comoros</option>
+        <option>Congo</option>
+        <option>Costa Rica</option>
+        <option>Côte d'Ivoire</option>
+        <option>Croatia</option>
+        <option>Cuba</option>
+        <option>Cyprus</option>
+        <option>Czechia</option>
+        <option>Democratic Republic of the Congo</option>
+        <option>Denmark</option>
+        <option>Djibouti</option>
+        <option>Dominica</option>
+        <option>Dominican Republic</option>
+        <option>Ecuador</option>
+        <option>Egypt</option>
+        <option>El Salvador</option>
+        <option>Equatorial Guinea</option>
+        <option>Eritrea</option>
+        <option>Estonia</option>
+        <option>Eswatini</option>
+        <option>Ethiopia</option>
+        <option>Fiji</option>
+        <option>Finland</option>
+        <option>France</option>
+        <option>Gabon</option>
+        <option>Gambia</option>
+        <option>Georgia</option>
+        <option>Germany</option>
+        <option>Ghana</option>
+        <option>Greece</option>
+        <option>Grenada</option>
+        <option>Guatemala</option>
+        <option>Guinea</option>
+        <option>Guinea-Bissau</option>
+        <option>Guyana</option>
+        <option>Haiti</option>
+        <option>Honduras</option>
+        <option>Hungary</option>
+        <option>Iceland</option>
+        <option>India</option>
+        <option>Indonesia</option>
+        <option>Iran</option>
+        <option>Iraq</option>
+        <option>Ireland</option>
+        <option>Israel</option>
+        <option>Italy</option>
+        <option>Jamaica</option>
+        <option>Japan</option>
+        <option>Jordan</option>
+        <option>Kazakhstan</option>
+        <option>Kenya</option>
+        <option>Kiribati</option>
+        <option>Kuwait</option>
+        <option>Kyrgyzstan</option>
+        <option>Laos</option>
+        <option>Latvia</option>
+        <option>Lebanon</option>
+        <option>Lesotho</option>
+        <option>Liberia</option>
+        <option>Libya</option>
+        <option>Liechtenstein</option>
+        <option>Lithuania</option>
+        <option>Luxembourg</option>
+        <option>Madagascar</option>
+        <option>Malawi</option>
+        <option>Malaysia</option>
+        <option>Maldives</option>
+        <option>Mali</option>
+        <option>Malta</option>
+        <option>Marshall Islands</option>
+        <option>Mauritania</option>
+        <option>Mauritius</option>
+        <option>Mexico</option>
+        <option>Micronesia</option>
+        <option>Moldova</option>
+        <option>Monaco</option>
+        <option>Mongolia</option>
+        <option>Montenegro</option>
+        <option>Morocco</option>
+        <option>Mozambique</option>
+        <option>Myanmar</option>
+        <option>Namibia</option>
+        <option>Nauru</option>
+        <option>Nepal</option>
+        <option>Netherlands</option>
+        <option>New Zealand</option>
+        <option>Nicaragua</option>
+        <option>Niger</option>
+        <option>Nigeria</option>
+        <option>North Korea</option>
+        <option>North Macedonia</option>
+        <option>Norway</option>
+        <option>Oman</option>
+        <option>Pakistan</option>
+        <option>Palau</option>
+        <option>Palestine</option>
+        <option>Panama</option>
+        <option>Papua New Guinea</option>
+        <option>Paraguay</option>
+        <option>Peru</option>
+        <option>Philippines</option>
+        <option>Poland</option>
+        <option>Portugal</option>
+        <option>Qatar</option>
+        <option>Romania</option>
+        <option>Russia</option>
+        <option>Rwanda</option>
+        <option>Saint Kitts and Nevis</option>
+        <option>Saint Lucia</option>
+        <option>Saint Vincent and the Grenadines</option>
+        <option>Samoa</option>
+        <option>San Marino</option>
+        <option>Sao Tome and Principe</option>
+        <option>Saudi Arabia</option>
+        <option>Senegal</option>
+        <option>Serbia</option>
+        <option>Seychelles</option>
+        <option>Sierra Leone</option>
+        <option>Singapore</option>
+        <option>Slovakia</option>
+        <option>Slovenia</option>
+        <option>Solomon Islands</option>
+        <option>Somalia</option>
+        <option>South Africa</option>
+        <option>South Korea</option>
+        <option>South Sudan</option>
+        <option>Spain</option>
+        <option>Sri Lanka</option>
+        <option>Sudan</option>
+        <option>Suriname</option>
+        <option>Sweden</option>
+        <option>Switzerland</option>
+        <option>Syria</option>
+        <option>Taiwan</option>
+        <option>Tajikistan</option>
+        <option>Tanzania</option>
+        <option>Thailand</option>
+        <option>Timor-Leste</option>
+        <option>Togo</option>
+        <option>Tonga</option>
+        <option>Trinidad and Tobago</option>
+        <option>Tunisia</option>
+        <option>Türkiye</option>
+        <option>Turkmenistan</option>
+        <option>Tuvalu</option>
+        <option>Uganda</option>
+        <option>Ukraine</option>
+        <option>United Arab Emirates</option>
+        <option>United Kingdom</option>
+        <option>United States</option>
+        <option>Uruguay</option>
+        <option>Uzbekistan</option>
+        <option>Vanuatu</option>
+        <option>Vatican City</option>
+        <option>Venezuela</option>
+        <option>Vietnam</option>
+        <option>Yemen</option>
+        <option>Zambia</option>
+        <option>Zimbabwe</option>
+    </select>
+  </div>
 
-    <label>Password</label>
-    <input id="password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+  <label>Email address</label>
+  <input id="email" type="email" placeholder="Enter your email" autocomplete="email">
 
-    <div class="actions">
-      <button id="submitBtn" onclick="handleAuth()">Create account</button>
-      <button class="secondary" id="switchBtn" onclick="switchMode()">I already have an account</button>
-    </div>
+  <label>Password</label>
+  <input id="password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
 
-    <p><button class="light" onclick="forgotPassword()">Forgot password?</button></p>
-    <p class="small">By registering, you agree to use EarnHub honestly and follow its rules.</p>
+  <div class="actions">
+    <button id="submitBtn" onclick="handleAuth()">Create account</button>
+    <button class="secondary" id="switchBtn" onclick="switchMode()">I already have an account</button>
+  </div>
+
+  <p><button class="light" onclick="forgotPassword()">Forgot password?</button></p>
+  <p class="small">Please provide accurate information when creating your account.</p>
   </section>
 
   <section id="dashboard" class="hidden">
     <div class="card">
       <h2>Welcome, <span id="userName">Member</span>!</h2>
       <p class="small" id="userEmail"></p>
-      <div class="notice">Your account is connected. Welcome to EarnHub.</div>
+      <p class="small">Country: <strong id="userCountry">Not provided</strong></p>
+      <div class="notice success">Your EarnHub account is connected.</div>
+
       <div class="stats">
         <div class="stat">Available balance<strong>₦0.00</strong></div>
         <div class="stat">Pending rewards<strong>₦0.00</strong></div>
         <div class="stat">Lifetime earnings<strong>₦0.00</strong></div>
       </div>
-      <p class="small">These are starting balances, not real earnings.</p>
+      <p class="small">These are demo balances, not real or withdrawable earnings.</p>
     </div>
 
     <div class="card">
       <h2>Available opportunities</h2>
-      <div class="task"><div><strong>Surveys</strong><p class="small">Survey opportunities will appear here when providers are connected.</p></div><span class="small">Coming soon</span></div>
-      <div class="task"><div><strong>Microtasks</strong><p class="small">Simple online tasks and activities.</p></div><span class="small">Coming soon</span></div>
-      <div class="task"><div><strong>Website testing</strong><p class="small">Test websites and share feedback.</p></div><span class="small">Coming soon</span></div>
-      <div class="task"><div><strong>Sponsored activities</strong><p class="small">Participate in approved promotions.</p></div><span class="small">Coming soon</span></div>
+      <div class="task">
+        <div><strong>Surveys</strong><p class="small">Survey opportunities will appear when providers are connected.</p></div>
+        <span class="small">Coming soon</span>
+      </div>
+      <div class="task">
+        <div><strong>Microtasks</strong><p class="small">Simple online tasks and activities.</p></div>
+        <span class="small">Coming soon</span>
+      </div>
+      <div class="task">
+        <div><strong>Website testing</strong><p class="small">Test websites and share feedback.</p></div>
+        <span class="small">Coming soon</span>
+      </div>
+      <div class="task">
+        <div><strong>Sponsored activities</strong><p class="small">Participate in approved promotions.</p></div>
+        <span class="small">Coming soon</span>
+      </div>
     </div>
 
     <div class="card">
       <h2>Your account</h2>
       <p class="small">Email: <span id="profileEmail"></span></p>
+      <p class="small">Country: <span id="profileCountry"></span></p>
       <p class="small">Your account is currently in testing mode.</p>
       <button class="secondary" onclick="logout()">Log out</button>
     </div>
@@ -111,7 +337,7 @@ const db = window.supabase.createClient(
 
 let mode = "signup";
 
-function showMessage(message, type="notice") {
+function showMessage(message, type = "notice") {
   const box = document.getElementById("message");
   box.textContent = message;
   box.className = "notice " + type;
@@ -120,32 +346,64 @@ function showMessage(message, type="notice") {
 
 function switchMode() {
   mode = mode === "signup" ? "login" : "signup";
+
   document.getElementById("authTitle").textContent =
     mode === "signup" ? "Create your EarnHub account" : "Log in to EarnHub";
+
   document.getElementById("submitBtn").textContent =
     mode === "signup" ? "Create account" : "Log in";
+
   document.getElementById("switchBtn").textContent =
     mode === "signup" ? "I already have an account" : "Create a new account";
+
   document.getElementById("nameField").classList.toggle("hidden", mode === "login");
+  document.getElementById("countryField").classList.toggle("hidden", mode === "login");
   document.getElementById("message").classList.add("hidden");
+}
+
+async function saveProfile(user) {
+  const name = user.user_metadata?.full_name || "";
+  const country = user.user_metadata?.country || "";
+
+  if (!user.id) return;
+
+  const { error } = await db
+    .from("profiles")
+    .update({
+      full_name: name,
+      country: country
+    })
+    .eq("id", user.id);
+
+  if (error) {
+    console.error("Profile update:", error.message);
+  }
 }
 
 async function handleAuth() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const fullName = document.getElementById("fullName").value.trim();
+  const country = document.getElementById("country").value;
   const button = document.getElementById("submitBtn");
 
   if (!email || !password) {
     showMessage("Please enter your email and password.", "error");
     return;
   }
+
   if (password.length < 6) {
     showMessage("Your password must contain at least 6 characters.", "error");
     return;
   }
+
   if (mode === "signup" && !fullName) {
     showMessage("Please enter your full name.", "error");
+    return;
+  }
+
+  if (mode === "signup" && !country) {
+    showMessage("Please select your country.", "error");
     return;
   }
 
@@ -158,21 +416,35 @@ async function handleAuth() {
         email,
         password,
         options: {
-          data: { full_name: fullName },
+          data: {
+            full_name: fullName,
+            country: country
+          },
           emailRedirectTo: window.location.origin + window.location.pathname
         }
       });
+
       if (error) throw error;
 
-      if (data.session) {
+      if (data.session && data.user) {
+        await saveProfile(data.user);
         showMessage("Your account has been created!", "success");
         await loadDashboard(data.user);
       } else {
-        showMessage("Registration received. Check your email and tap the verification link before logging in.", "success");
+        showMessage(
+          "Registration received! Check your email and click the verification link. Then log in to your account.",
+          "success"
+        );
       }
     } else {
-      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      const { data, error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
       if (error) throw error;
+
+      await saveProfile(data.user);
       showMessage("Login successful!", "success");
       await loadDashboard(data.user);
     }
@@ -186,45 +458,71 @@ async function handleAuth() {
 
 async function forgotPassword() {
   const email = document.getElementById("email").value.trim();
+
   if (!email) {
     showMessage("Enter your email address first.", "error");
     return;
   }
+
   const { error } = await db.auth.resetPasswordForEmail(email, {
     redirectTo: window.location.origin + window.location.pathname
   });
-  if (error) showMessage(error.message, "error");
-  else showMessage("If an account exists for this email, a password reset link will be sent.", "success");
+
+  if (error) {
+    showMessage(error.message, "error");
+  } else {
+    showMessage("If an account exists for this email, a password reset link will be sent.", "success");
+  }
 }
 
 async function loadDashboard(user) {
   if (!user) return;
+
   const name = user.user_metadata?.full_name || user.email?.split("@")[0] || "Member";
+  const country = user.user_metadata?.country || "Not provided";
+
   document.getElementById("userName").textContent = name;
   document.getElementById("userEmail").textContent = user.email || "";
   document.getElementById("profileEmail").textContent = user.email || "";
+  document.getElementById("userCountry").textContent = country;
+  document.getElementById("profileCountry").textContent = country;
+
   document.getElementById("authCard").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
 }
 
 async function logout() {
   const { error } = await db.auth.signOut();
+
   if (error) {
     showMessage(error.message, "error");
     return;
   }
+
   document.getElementById("dashboard").classList.add("hidden");
   document.getElementById("authCard").classList.remove("hidden");
+  document.getElementById("fullName").value = "";
+  document.getElementById("country").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("password").value = "";
+
+  if (mode !== "signup") switchMode();
+
   showMessage("You have logged out successfully.", "success");
 }
 
 async function startApp() {
   const { data, error } = await db.auth.getSession();
+
   if (error) {
     showMessage(error.message, "error");
     return;
   }
-  if (data.session) await loadDashboard(data.session.user);
+
+  if (data.session) {
+    await loadDashboard(data.session.user);
+    await saveProfile(data.session.user);
+  }
 }
 
 startApp();
