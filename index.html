@@ -8,317 +8,118 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --navy:#101d3a;
-  --green:#16b879;
-  --bg:#f4f7fb;
-  --muted:#718096;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:#18243a;
-}
-header {
-  background:var(--navy);
-  color:white;
-  padding:22px;
-}
-.brand {
-  font-size:26px;
-  font-weight:800;
-}
-.brand span { color:var(--green); }
-header p {
-  margin:6px 0 0;
-  color:#d4deed;
-  font-size:13px;
-}
-main {
-  max-width:850px;
-  margin:25px auto;
-  padding:0 15px;
-}
-.card {
-  background:white;
-  padding:22px;
-  border-radius:16px;
-  margin-bottom:17px;
-  box-shadow:0 4px 18px #14213b0d;
-}
-h2 {
-  margin-top:0;
-  color:var(--navy);
-}
-input,select {
-  width:100%;
-  padding:14px;
-  margin:7px 0 14px;
-  border:1px solid #dce3ed;
-  border-radius:9px;
-  font-size:15px;
-  background:white;
-}
-label {
-  font-size:14px;
-  font-weight:600;
-}
-button {
-  border:0;
-  border-radius:9px;
-  padding:13px 17px;
-  background:var(--green);
-  color:white;
-  font-weight:bold;
-  font-size:15px;
-  cursor:pointer;
-}
-button:disabled { opacity:.6; }
-button.secondary { background:var(--navy); }
-button.light {
-  background:#eaf8f2;
-  color:#087d50;
-}
-.actions {
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-}
-.small {
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.5;
-}
-.notice {
-  padding:12px;
-  border-radius:9px;
-  background:#eef5ff;
-  color:#23446c;
-  font-size:14px;
-  margin:12px 0;
-}
-.error {
-  background:#fff0f0;
-  color:#a22;
-}
-.success {
-  background:#eaf8f2;
-  color:#087d50;
-}
-.hidden { display:none!important; }
-.stats {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-}
-.stat {
-  background:#f2f7fb;
-  padding:17px;
-  border-radius:12px;
-  font-size:14px;
-}
-.stat strong {
-  display:block;
-  font-size:21px;
-  color:var(--green);
-  margin-top:9px;
-  overflow-wrap:anywhere;
-}
-.task {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  border-bottom:1px solid #edf0f5;
-  padding:14px 0;
-}
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:12px;
-}
-@media(max-width:520px) {
-  .stats { grid-template-columns:1fr; }
-  .task {
-    align-items:flex-start;
-    flex-direction:column;
-  }
-}
+:root{--navy:#101d3a;--green:#16b879;--bg:#f4f7fb;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#18243a}
+header{background:var(--navy);color:white;padding:22px}
+.brand{font-size:26px;font-weight:800}
+.brand span{color:var(--green)}
+header p{margin:6px 0 0;color:#d4deed;font-size:13px}
+main{max-width:850px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:17px;box-shadow:0 4px 18px #14213b0d}
+h2{margin-top:0;color:var(--navy)}
+input,select{width:100%;padding:14px;margin:7px 0 14px;border:1px solid #dce3ed;border-radius:9px;font-size:15px;background:white}
+label{font-size:14px;font-weight:600}
+button{border:0;border-radius:9px;padding:13px 17px;background:var(--green);color:white;font-weight:bold;font-size:15px;cursor:pointer}
+button:disabled{opacity:.6}
+button.secondary{background:var(--navy)}
+button.light{background:#eaf8f2;color:#087d50}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+.notice{padding:12px;border-radius:9px;background:#eef5ff;color:#23446c;font-size:14px;margin:12px 0}
+.error{background:#fff0f0;color:#a22}
+.success{background:#eaf8f2;color:#087d50}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#f2f7fb;padding:17px;border-radius:12px;font-size:14px}
+.stat strong{display:block;font-size:21px;color:var(--green);margin-top:9px;overflow-wrap:anywhere}
+.task{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #edf0f5;padding:14px 0}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:520px){.stats{grid-template-columns:1fr}.task{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="brand">Earn<span>Hub</span></div>
   <p>Earn. Complete. Get Rewarded.</p>
 </header>
 
 <main>
-
 <div id="message" class="notice hidden"></div>
 
-<!-- REGISTRATION AND LOGIN -->
-
 <section id="authCard" class="card">
-
 <h2 id="authTitle">Create your EarnHub account</h2>
 <p class="small">Join EarnHub and explore online earning opportunities.</p>
 
 <div id="nameField">
-  <label>Full name</label>
-  <input id="fullName" type="text"
-  placeholder="Enter your full name" autocomplete="name">
+<label>Full name</label>
+<input id="fullName" type="text" placeholder="Enter your full name">
 </div>
 
 <div id="countryField">
-  <label>Select your country</label>
-  <select id="country">
-    <option value="">Choose your country</option>
-  </select>
+<label>Select your country</label>
+<select id="country">
+<option value="">Choose your country</option>
+</select>
 </div>
 
 <label>Email address</label>
-<input id="email" type="email"
-placeholder="Enter your email" autocomplete="email">
+<input id="email" type="email" placeholder="Enter your email">
 
 <label>Password</label>
-<input id="password" type="password"
-placeholder="At least 6 characters" autocomplete="current-password">
+<input id="password" type="password" placeholder="At least 6 characters">
 
 <div class="actions">
-  <button id="submitBtn" onclick="handleAuth()">Create account</button>
-  <button class="secondary" id="switchBtn" onclick="switchMode()">
-    I already have an account
-  </button>
+<button id="submitBtn" onclick="handleAuth()">Create account</button>
+<button class="secondary" id="switchBtn" onclick="switchMode()">I already have an account</button>
 </div>
 
-<p>
-  <button class="light" onclick="forgotPassword()">Forgot password?</button>
-</p>
-
+<p><button class="light" onclick="forgotPassword()">Forgot password?</button></p>
 <p class="small">Please provide accurate information when creating your account.</p>
-
 </section>
-
-<!-- USER DASHBOARD -->
 
 <section id="dashboard" class="hidden">
-
 <div class="card">
-
 <h2>Welcome, <span id="userName">Member</span>!</h2>
-
 <p class="small" id="userEmail"></p>
-<p class="small">
-Country: <strong id="userCountry">Not provided</strong>
-</p>
+<p class="small">Country: <strong id="userCountry">Not provided</strong></p>
 
-<div class="notice success">
-Your EarnHub account is connected.
-</div>
+<div class="notice success">Your EarnHub account is connected.</div>
 
 <h2>Your Wallet</h2>
-
 <div class="stats">
-
-  <div class="stat">
-    Available balance
-    <strong id="availableBalance">Loading...</strong>
-  </div>
-
-  <div class="stat">
-    Pending rewards
-    <strong id="pendingBalance">Loading...</strong>
-  </div>
-
+<div class="stat">Available balance<strong id="availableBalance">Loading...</strong></div>
+<div class="stat">Pending rewards<strong id="pendingBalance">Loading...</strong></div>
 </div>
 
-<p class="small" id="walletMessage">
-Loading your wallet...
-</p>
-
-<p class="small">
-Lifetime earnings and withdrawals will be added in a later stage.
-</p>
-
+<p class="small" id="walletMessage">Connecting to wallet...</p>
+<p class="small">Lifetime earnings and withdrawals will be added in a later stage.</p>
 </div>
-
-<!-- EARNING OPPORTUNITIES -->
 
 <div class="card">
-
 <h2>Available opportunities</h2>
-
-<div class="task">
-  <div>
-    <strong>Surveys</strong>
-    <p class="small">Survey opportunities from approved providers.</p>
-  </div>
-  <span class="small">Coming soon</span>
+<div class="task"><div><strong>Surveys</strong><p class="small">Survey opportunities from approved providers.</p></div><span class="small">Coming soon</span></div>
+<div class="task"><div><strong>Microtasks</strong><p class="small">Complete simple online tasks.</p></div><span class="small">Coming soon</span></div>
+<div class="task"><div><strong>Website testing</strong><p class="small">Test websites and share feedback.</p></div><span class="small">Coming soon</span></div>
+<div class="task"><div><strong>Sponsored activities</strong><p class="small">Participate in approved promotions.</p></div><span class="small">Coming soon</span></div>
 </div>
-
-<div class="task">
-  <div>
-    <strong>Microtasks</strong>
-    <p class="small">Complete simple online tasks.</p>
-  </div>
-  <span class="small">Coming soon</span>
-</div>
-
-<div class="task">
-  <div>
-    <strong>Website testing</strong>
-    <p class="small">Test websites and share feedback.</p>
-  </div>
-  <span class="small">Coming soon</span>
-</div>
-
-<div class="task">
-  <div>
-    <strong>Sponsored activities</strong>
-    <p class="small">Participate in approved promotions.</p>
-  </div>
-  <span class="small">Coming soon</span>
-</div>
-
-</div>
-
-<!-- ACCOUNT DETAILS -->
 
 <div class="card">
-
 <h2>Your account</h2>
-
 <p class="small">Email: <span id="profileEmail"></span></p>
 <p class="small">Country: <span id="profileCountry"></span></p>
-
 <p class="small">Your account is currently in testing mode.</p>
-
 <button class="secondary" onclick="logout()">Log out</button>
-
 </div>
-
 </section>
-
 </main>
 
-<footer>
-EarnHub © 2026 · Earn. Complete. Get Rewarded.
-</footer>
+<footer>EarnHub © 2026 · Earn. Complete. Get Rewarded.</footer>
 
 <script>
-
-// SUPABASE CONNECTION
-
-const SUPABASE_URL =
-"https://ezjsnwqvuitznxgqlgxf.supabase.co";
-
-const SUPABASE_PUBLISHABLE_KEY =
-"sb_publishable_4UuQ0hceB7yO4hr3ckaCYw_L6vxd3SA";
+const SUPABASE_URL = "https://ezjsnwqvuitznxgqlgxf.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_4UuQ0hceB7yO4hr3ckaCYw_L6vxd3SA";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -327,64 +128,46 @@ const db = window.supabase.createClient(
 
 let mode = "signup";
 
-
-// COUNTRY LIST
-
 const countries = [
-"Afghanistan","Albania","Algeria","Andorra","Angola",
-"Antigua and Barbuda","Argentina","Armenia","Australia",
-"Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh",
-"Barbados","Belarus","Belgium","Belize","Benin","Bhutan",
-"Bolivia","Bosnia and Herzegovina","Botswana","Brazil",
-"Brunei","Bulgaria","Burkina Faso","Burundi","Cabo Verde",
-"Cambodia","Cameroon","Canada","Central African Republic",
-"Chad","Chile","China","Colombia","Comoros","Congo",
-"Costa Rica","Côte d'Ivoire","Croatia","Cuba","Cyprus",
-"Czechia","Democratic Republic of the Congo","Denmark",
-"Djibouti","Dominica","Dominican Republic","Ecuador",
-"Egypt","El Salvador","Equatorial Guinea","Eritrea",
-"Estonia","Eswatini","Ethiopia","Fiji","Finland","France",
-"Gabon","Gambia","Georgia","Germany","Ghana","Greece",
-"Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana",
-"Haiti","Honduras","Hungary","Iceland","India","Indonesia",
-"Iran","Iraq","Ireland","Israel","Italy","Jamaica","Japan",
-"Jordan","Kazakhstan","Kenya","Kiribati","Kuwait",
-"Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia",
-"Libya","Liechtenstein","Lithuania","Luxembourg",
-"Madagascar","Malawi","Malaysia","Maldives","Mali","Malta",
-"Marshall Islands","Mauritania","Mauritius","Mexico",
-"Micronesia","Moldova","Monaco","Mongolia","Montenegro",
-"Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal",
-"Netherlands","New Zealand","Nicaragua","Niger","Nigeria",
-"North Korea","North Macedonia","Norway","Oman","Pakistan",
-"Palau","Palestine","Panama","Papua New Guinea","Paraguay",
-"Peru","Philippines","Poland","Portugal","Qatar","Romania",
-"Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia",
-"Saint Vincent and the Grenadines","Samoa","San Marino",
-"Sao Tome and Principe","Saudi Arabia","Senegal","Serbia",
-"Seychelles","Sierra Leone","Singapore","Slovakia",
-"Slovenia","Solomon Islands","Somalia","South Africa",
-"South Korea","South Sudan","Spain","Sri Lanka","Sudan",
-"Suriname","Sweden","Switzerland","Syria","Taiwan",
-"Tajikistan","Tanzania","Thailand","Timor-Leste","Togo",
-"Tonga","Trinidad and Tobago","Tunisia","Türkiye",
-"Turkmenistan","Tuvalu","Uganda","Ukraine",
-"United Arab Emirates","United Kingdom","United States",
-"Uruguay","Uzbekistan","Vanuatu","Vatican City",
-"Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"
+"Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda",
+"Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain",
+"Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia",
+"Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso",
+"Burundi","Cabo Verde","Cambodia","Cameroon","Canada","Central African Republic",
+"Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Côte d'Ivoire",
+"Croatia","Cuba","Cyprus","Czechia","Democratic Republic of the Congo","Denmark",
+"Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador",
+"Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland",
+"France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada",
+"Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary",
+"Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica",
+"Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos",
+"Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania",
+"Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta",
+"Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova",
+"Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia",
+"Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria",
+"North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine",
+"Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal",
+"Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia",
+"Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe",
+"Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore",
+"Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea",
+"South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland",
+"Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo",
+"Tonga","Trinidad and Tobago","Tunisia","Türkiye","Turkmenistan","Tuvalu",
+"Uganda","Ukraine","United Arab Emirates","United Kingdom","United States",
+"Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen",
+"Zambia","Zimbabwe"
 ];
 
 const countrySelect = document.getElementById("country");
-
 countries.forEach(country => {
   const option = document.createElement("option");
   option.value = country;
   option.textContent = country;
   countrySelect.appendChild(option);
 });
-
-
-// MESSAGES
 
 function showMessage(message, type = "notice") {
   const box = document.getElementById("message");
@@ -393,57 +176,235 @@ function showMessage(message, type = "notice") {
   box.classList.remove("hidden");
 }
 
-
-// SWITCH LOGIN / SIGNUP
-
 function switchMode() {
-
   mode = mode === "signup" ? "login" : "signup";
-
   document.getElementById("authTitle").textContent =
-    mode === "signup"
-    ? "Create your EarnHub account"
-    : "Log in to EarnHub";
-
+    mode === "signup" ? "Create your EarnHub account" : "Log in to EarnHub";
   document.getElementById("submitBtn").textContent =
     mode === "signup" ? "Create account" : "Log in";
-
   document.getElementById("switchBtn").textContent =
-    mode === "signup"
-    ? "I already have an account"
-    : "Create a new account";
-
-  document.getElementById("nameField")
-    .classList.toggle("hidden", mode === "login");
-
-  document.getElementById("countryField")
-    .classList.toggle("hidden", mode === "login");
-
+    mode === "signup" ? "I already have an account" : "Create a new account";
+  document.getElementById("nameField").classList.toggle("hidden", mode === "login");
+  document.getElementById("countryField").classList.toggle("hidden", mode === "login");
   document.getElementById("message").classList.add("hidden");
 }
 
-
-// SAVE USER PROFILE
-
 async function saveProfile(user) {
+  const { error } = await db.from("profiles").update({
+    full_name: user.user_metadata?.full_name || "",
+    country: user.user_metadata?.country || ""
+  }).eq("id", user.id);
 
-  const { error } = await db
-    .from("profiles")
-    .update({
-      full_name: user.user_metadata?.full_name || "",
-      country: user.user_metadata?.country || ""
-    })
-    .eq("id", user.id);
+  if (error) console.error("Profile update:", error.message);
+}
 
-  if (error) {
-    console.error("Profile update:", error.message);
+function formatMoney(amount, currency) {
+  const code = currency || "USD";
+  try {
+    return new Intl.NumberFormat("en", {
+      style: "currency",
+      currency: code
+    }).format(Number(amount || 0));
+  } catch {
+    return code + " " + Number(amount || 0).toFixed(2);
   }
 }
 
+// WALLET CONNECTION WITH TIMEOUT AND VISIBLE ERRORS
+async function loadWallet(user) {
+  const message = document.getElementById("walletMessage");
+  const available = document.getElementById("availableBalance");
+  const pending = document.getElementById("pendingBalance");
 
-// MONEY FORMAT
+  available.textContent = "Checking...";
+  pending.textContent = "Checking...";
+  message.textContent = "Connecting to wallet...";
 
-function formatMoney(amount, currency) {
+  let timer;
+
+  try {
+    const request = db
+      .from("wallets")
+      .select("available_balance,pending_balance,currency")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(
+        () => reject(new Error("Wallet request timed out. Check your connection and Supabase settings.")),
+        12000
+      );
+    });
+
+    const result = await Promise.race([request, timeout]);
+    clearTimeout(timer);
+
+    if (result.error) throw result.error;
+
+    if (!result.data) {
+      throw new Error("No wallet record was found for this account.");
+    }
+
+    available.textContent = formatMoney(
+      result.data.available_balance,
+      result.data.currency
+    );
+
+    pending.textContent = formatMoney(
+      result.data.pending_balance,
+      result.data.currency
+    );
+
+    message.textContent = "Wallet connected successfully. No real earnings have been credited yet.";
+
+  } catch (error) {
+    clearTimeout(timer);
+    available.textContent = "Unavailable";
+    pending.textContent = "Unavailable";
+    message.textContent = "Wallet error: " + (error.message || "Unknown error");
+    console.error("EarnHub wallet error:", error);
+  }
+}
+
+async function handleAuth() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const fullName = document.getElementById("fullName").value.trim();
+  const country = document.getElementById("country").value;
+  const button = document.getElementById("submitBtn");
+
+  if (!email || !password) {
+    showMessage("Please enter your email and password.", "error");
+    return;
+  }
+
+  if (password.length < 6) {
+    showMessage("Password must contain at least 6 characters.", "error");
+    return;
+  }
+
+  if (mode === "signup" && (!fullName || !country)) {
+    showMessage("Please enter your name and select your country.", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Please wait...";
+
+  try {
+    if (mode === "signup") {
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName, country },
+          emailRedirectTo: window.location.origin + window.location.pathname
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session && data.user) {
+        await saveProfile(data.user);
+        await loadDashboard(data.user);
+        showMessage("Your account has been created!", "success");
+      } else {
+        showMessage("Registration received! Verify your email, then log in.", "success");
+      }
+    } else {
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+
+      await saveProfile(data.user);
+      await loadDashboard(data.user);
+      showMessage("Login successful!", "success");
+    }
+  } catch (error) {
+    showMessage(error.message || "Something went wrong. Please try again.", "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = mode === "signup" ? "Create account" : "Log in";
+  }
+}
+
+async function forgotPassword() {
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    showMessage("Enter your email address first.", "error");
+    return;
+  }
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+
+  if (error) {
+    showMessage(error.message, "error");
+  } else {
+    showMessage("If an account exists, a password reset link will be sent.", "success");
+  }
+}
+
+async function loadDashboard(user) {
+  if (!user) return;
+
+  const name = user.user_metadata?.full_name ||
+    user.email?.split("@")[0] || "Member";
+  const country = user.user_metadata?.country || "Not provided";
+
+  document.getElementById("userName").textContent = name;
+  document.getElementById("userEmail").textContent = user.email || "";
+  document.getElementById("profileEmail").textContent = user.email || "";
+  document.getElementById("userCountry").textContent = country;
+  document.getElementById("profileCountry").textContent = country;
+
+  document.getElementById("authCard").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  await loadWallet(user);
+}
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("authCard").classList.remove("hidden");
+
+  document.getElementById("fullName").value = "";
+  document.getElementById("country").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("password").value = "";
+
+  if (mode !== "signup") switchMode();
+  showMessage("You have logged out successfully.", "success");
+}
+
+async function startApp() {
+  try {
+    const { data, error } = await db.auth.getSession();
+    if (error) throw error;
+
+    if (data.session) {
+      await saveProfile(data.session.user);
+      await loadDashboard(data.session.user);
+    }
+  } catch (error) {
+    showMessage("App connection error: " + error.message, "error");
+    console.error("EarnHub startup error:", error);
+  }
+}
+
+startApp();
+</script>
+</body>
+</html>
+ currency) {
 
   try {
     return new Intl.NumberFormat("en", {
