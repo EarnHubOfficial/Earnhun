@@ -3,545 +3,332 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EarnHub | Earn. Complete. Get Rewarded.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EarnHub - Earn. Complete. Get Rewarded.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#101d3a;--green:#16a36a;--bg:#f3f6fb;--white:#fff;--text:#17233b;--muted:#718096}
+:root{--navy:#101d3a;--green:#13a36b;--bg:#f3f6fb;--muted:#718096}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#18243b}
+header{background:var(--navy);color:white;padding:17px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold}.logo span{color:#36d99a}
+main{max-width:1000px;margin:auto;padding:16px}
+.panel,.card{background:white;padding:18px;border-radius:14px;margin-bottom:14px;box-shadow:0 3px 14px #101d3a0b}
+.hidden{display:none!important}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.hidden{display:none!important}
-header{background:var(--navy);color:white;padding:18px 16px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:23px;font-weight:bold}
-.brand span{color:#37d99a}
-main{max-width:1000px;margin:auto;padding:18px}
-.panel,.card{background:white;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 3px 14px #14213b0d}
-h2,h3{margin-top:0}
-input,select{width:100%;padding:13px;border:1px solid #d8dfeb;border-radius:9px;margin:7px 0 13px;background:white}
-button.primary{background:var(--green);color:white;border:0;border-radius:9px;padding:13px 18px;font-weight:bold}
-button.secondary{background:#eaf0f7;color:var(--navy);border:0;border-radius:9px;padding:11px 15px}
-button:disabled{opacity:.5;cursor:not-allowed}
-.auth{max-width:430px;margin:35px auto}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:12px}
-nav button{white-space:nowrap;border:0;border-radius:8px;padding:11px 14px;background:#e4eaf3;color:var(--navy)}
+input,select{width:100%;padding:13px;border:1px solid #dce3ed;border-radius:9px;margin:7px 0 13px}
+.primary{background:var(--green);color:white;border:0;border-radius:9px;padding:13px 17px;font-weight:bold}
+.secondary{background:#e9eef5;color:var(--navy);border:0;border-radius:9px;padding:11px 14px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0}
+nav button{border:0;border-radius:8px;padding:11px 14px;white-space:nowrap;background:#e4eaf3;color:var(--navy)}
 nav button.active{background:var(--navy);color:white}
-.balance{background:var(--navy);color:white;border-radius:14px;padding:22px;margin-bottom:15px}
-.balance strong{font-size:30px;display:block;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.muted{color:var(--muted);font-size:14px}
-.message{padding:10px;border-radius:8px;margin:10px 0;background:#eef5ff;color:#17345c;overflow-wrap:anywhere}
-.good{background:#e8f8ef;color:#17633b}
-.bad{background:#fff0f0;color:#a32929}
-.task{border:1px solid #e1e7ef;border-radius:10px;padding:14px;margin:10px 0}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+.balance{background:var(--navy);color:white;padding:22px;border-radius:13px;margin-bottom:14px}
+.balance strong{display:block;font-size:29px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.task{border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:12px 0}
+.task a{display:inline-block;text-decoration:none;background:var(--green);color:white;padding:11px 15px;border-radius:8px;margin-top:8px}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.message{padding:12px;border-radius:8px;background:#e8f8ef;color:#17633b;margin:10px 0;overflow-wrap:anywhere}
+.error{background:#fff0f0;color:#a32929}
+.auth{max-width:440px;margin:30px auto}
+footer{text-align:center;padding:20px;color:var(--muted)}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="brand">Earn<span>Hub</span></div>
-  <button class="secondary hidden" id="logoutBtn" type="button">Log out</button>
+ <div class="logo">Earn<span>Hub</span></div>
+ <button id="logout" class="secondary hidden" type="button">Log out</button>
 </header>
-
 <main>
-  <section id="authScreen" class="auth panel">
-    <h2>Welcome to EarnHub</h2>
-    <p class="muted">Earn. Complete. Get Rewarded.</p>
-    <div id="authMessage" class="message hidden"></div>
+<section id="auth" class="auth panel">
+ <h2>Welcome to EarnHub</h2>
+ <p class="muted">Earn. Complete. Get Rewarded.</p>
+ <div id="authMsg" class="message hidden"></div>
+ <div id="loginForm">
+  <label>Email address</label><input id="email" type="email" placeholder="Your email">
+  <label>Password</label><input id="password" type="password" placeholder="Your password">
+  <button class="primary" id="login" type="button" style="width:100%">Log in</button>
+  <p class="muted">New to EarnHub? <button class="secondary" id="showSignup" type="button">Create account</button></p>
+  <button class="secondary" id="forgot" type="button">Forgot password?</button>
+ </div>
+ <div id="signupForm" class="hidden">
+  <label>Full name</label><input id="newName" placeholder="Full name">
+  <label>Email</label><input id="newEmail" type="email" placeholder="Email address">
+  <label>Country</label>
+  <select id="newCountry">
+   <option value="">Choose country</option><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>India</option><option>Other</option>
+  </select>
+  <label>Password</label><input id="newPassword" type="password" placeholder="At least 6 characters">
+  <button class="primary" id="signup" type="button" style="width:100%">Create account</button>
+  <p class="muted">Already registered? <button class="secondary" id="showLogin" type="button">Log in</button></p>
+ </div>
+</section>
 
-    <div id="loginFields">
-      <label>Email address</label>
-      <input id="loginEmail" type="email" placeholder="Your email" autocomplete="email">
-      <label>Password</label>
-      <input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password">
-      <button class="primary" id="loginBtn" type="button" style="width:100%">Log in</button>
-      <p class="muted">New here? <button class="secondary" id="showSignup" type="button">Create account</button></p>
-      <button class="secondary" id="forgotBtn" type="button">Forgot password?</button>
-    </div>
+<section id="dashboard" class="hidden">
+ <div class="panel">
+  <h2>Welcome, <span id="memberName">Member</span></h2>
+  <p class="muted">Your EarnHub dashboard</p>
+ </div>
+ <nav id="navigation">
+  <button class="active" data-page="home">Home</button>
+  <button data-page="tasks">Earn Tasks</button>
+  <button data-page="referrals">Referrals</button>
+  <button data-page="wallet">Wallet</button>
+  <button data-page="withdrawals">Withdrawals</button>
+  <button data-page="history">History</button>
+  <button data-page="profile">Profile</button>
+  <button id="adminButton" data-page="admin" class="hidden">Admin</button>
+ </nav>
+ <div id="appMsg" class="message hidden"></div>
 
-    <div id="signupFields" class="hidden">
-      <label>Full name</label>
-      <input id="signupName" placeholder="Your full name" autocomplete="name">
-      <label>Email address</label>
-      <input id="signupEmail" type="email" placeholder="Your email" autocomplete="email">
-      <label>Country</label>
-      <select id="signupCountry">
-        <option value="">Select your country</option>
-        <option>Nigeria</option><option>Ghana</option><option>Kenya</option>
-        <option>South Africa</option><option>United States</option>
-        <option>United Kingdom</option><option>Canada</option>
-        <option>India</option><option>Other</option>
-      </select>
-      <label>Password</label>
-      <input id="signupPassword" type="password" placeholder="Create a password" autocomplete="new-password">
-      <button class="primary" id="signupBtn" type="button" style="width:100%">Create account</button>
-      <p class="muted">Already registered? <button class="secondary" id="showLogin" type="button">Log in</button></p>
-    </div>
-  </section>
+ <section id="home" class="page">
+  <div class="balance">Available wallet balance<strong id="homeBalance">₦0.00</strong><span class="muted">Your current balance</span></div>
+  <div class="grid">
+   <div class="card"><h3>Find tasks</h3><p class="muted">Explore available external earning platforms.</p><button class="primary" data-go="tasks">Explore tasks</button></div>
+   <div class="card"><h3>My wallet</h3><p class="muted">Check your available and pending balances.</p><button class="primary" data-go="wallet">Open wallet</button></div>
+   <div class="card"><h3>Invite friends</h3><p class="muted">Share your EarnHub referral code.</p><button class="primary" data-go="referrals">View referrals</button></div>
+  </div>
+ </section>
 
-  <section id="appScreen" class="hidden">
-    <div class="panel">
-      <h2>Welcome, <span id="welcomeName">Member</span>!</h2>
-      <p class="muted">Your EarnHub dashboard</p>
-    </div>
+ <section id="tasks" class="page hidden">
+  <div class="panel">
+   <h2>Explore earning opportunities</h2>
+   <p class="muted">These are independent platforms. Create an account with each provider and check its eligibility, task availability and payment rules. External earnings are not automatically credited to your EarnHub wallet.</p>
+   <div class="task">
+    <h3>OpinionPadi</h3>
+    <p class="muted">Explore surveys and other research opportunities. Availability and rewards depend on your eligibility.</p>
+    <a href="https://opinionpadi.com/" target="_blank" rel="noopener">Visit OpinionPadi</a>
+   </div>
+   <div class="task">
+    <h3>uTest</h3>
+    <p class="muted">Join a software testing community. Apply for suitable website and app testing projects.</p>
+    <a href="https://www.utest.com/signup/personal" target="_blank" rel="noopener">Join uTest</a>
+   </div>
+   <div class="task">
+    <h3>Microworkers</h3>
+    <p class="muted">Explore small online jobs. Check country eligibility and withdrawal requirements before starting.</p>
+    <a href="https://www.microworkers.com/signup.php" target="_blank" rel="noopener">Visit Microworkers</a>
+   </div>
+   <div class="task">
+    <h3>EarnHub opportunities</h3>
+    <p class="muted">This section is reserved for tasks funded by businesses that partner directly with EarnHub. No unfunded tasks will be advertised as payable.</p>
+   </div>
+  </div>
+ </section>
 
-    <nav id="mainNav">
-      <button type="button" data-page="home" class="active">Home</button>
-      <button type="button" data-page="tasks">Tasks</button>
-      <button type="button" data-page="referrals">Referrals</button>
-      <button type="button" data-page="wallet">Wallet</button>
-      <button type="button" data-page="withdrawals">Withdrawals</button>
-      <button type="button" data-page="history">History</button>
-      <button type="button" data-page="profile">Profile</button>
-      <button type="button" data-page="admin" id="adminNav" class="hidden">Admin</button>
-    </nav>
+ <section id="referrals" class="page hidden">
+  <div class="panel">
+   <h2>Invite friends</h2>
+   <p class="muted">Your personal referral code:</p>
+   <div class="balance"><strong id="refCode">Loading...</strong></div>
+   <button class="primary" id="copyCode">Copy referral code</button>
+   <p class="muted">Referral tracking and reward payments are not activated yet. Sharing this code does not currently generate a reward.</p>
+  </div>
+ </section>
 
-    <div id="appMessage" class="message hidden"></div>
+ <section id="wallet" class="page hidden">
+  <div class="panel">
+   <h2>My wallet</h2>
+   <div class="grid">
+    <div class="balance">Available balance<strong id="available">₦0.00</strong></div>
+    <div class="balance">Pending balance<strong id="pending">₦0.00</strong></div>
+   </div>
+   <button class="secondary" id="refreshWallet">Refresh wallet</button>
+   <p class="muted">Only verified credits recorded in your EarnHub wallet are included. External provider earnings are separate.</p>
+  </div>
+ </section>
 
-    <section id="page-home" class="page">
-      <div class="balance">
-        Available balance
-        <strong id="homeBalance">₦0.00</strong>
-        <span class="muted">Your current wallet balance</span>
-      </div>
-      <div class="grid">
-        <div class="card"><h3>Tasks</h3><p>Explore earning opportunities.</p><button class="primary" data-go="tasks" type="button">Explore tasks</button></div>
-        <div class="card"><h3>Referrals</h3><p>Invite people to EarnHub.</p><button class="primary" data-go="referrals" type="button">View referrals</button></div>
-        <div class="card"><h3>Wallet</h3><p>Check your wallet balance.</p><button class="primary" data-go="wallet" type="button">Open wallet</button></div>
-      </div>
-    </section>
+ <section id="withdrawals" class="page hidden">
+  <div class="panel">
+   <h2>Withdrawals</h2>
+   <p>Your available balance is <strong id="withdrawBalance">₦0.00</strong>.</p>
+   <p class="muted">Withdrawals are not yet enabled. We must first connect and test a supported payout provider and secure withdrawal processing. Do not send bank details through this page.</p>
+  </div>
+ </section>
 
-    <section id="page-tasks" class="page hidden">
-      <div class="panel">
-        <h2>Available tasks</h2>
-        <p class="muted">Earning opportunities will appear here when verified providers are connected.</p>
-        <div class="task"><strong>Surveys</strong><p class="muted">Coming soon</p></div>
-        <div class="task"><strong>Microtasks</strong><p class="muted">Coming soon</p></div>
-        <div class="task"><strong>App and website testing</strong><p class="muted">Coming soon</p></div>
-        <div class="task"><strong>Sponsored activities</strong><p class="muted">Coming soon</p></div>
-        <div class="task"><strong>Freelance tasks</strong><p class="muted">Coming soon</p></div>
-      </div>
-    </section>
+ <section id="history" class="page hidden">
+  <div class="panel">
+   <h2>Transaction history</h2>
+   <p class="muted">Your current database does not yet have a transaction ledger. This page will show verified deposits, task credits and withdrawals once that system is implemented.</p>
+  </div>
+ </section>
 
-    <section id="page-referrals" class="page hidden">
-      <div class="panel">
-        <h2>Your referral code</h2>
-        <p>Share your code with friends.</p>
-        <div class="balance"><strong id="referralCode">Loading...</strong></div>
-        <button class="primary" id="copyReferral" type="button">Copy referral code</button>
-        <p class="muted">Referral rewards are not active yet. Do not promise rewards until the programme is launched.</p>
-      </div>
-    </section>
+ <section id="profile" class="page hidden">
+  <div class="panel">
+   <h2>My profile</h2>
+   <label>Full name</label><input id="profileName">
+   <label>Email</label><input id="profileEmail" disabled>
+   <label>Country</label>
+   <select id="profileCountry">
+    <option value="">Choose country</option><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>India</option><option>Other</option>
+   </select>
+   <button class="primary" id="saveProfile">Save profile</button>
+  </div>
+ </section>
 
-    <section id="page-wallet" class="page hidden">
-      <div class="panel">
-        <h2>My wallet</h2>
-        <div class="grid">
-          <div class="balance">Available balance<strong id="walletAvailable">₦0.00</strong></div>
-          <div class="balance">Pending balance<strong id="walletPending">₦0.00</strong></div>
-        </div>
-        <button class="secondary" id="refreshWallet" type="button">Refresh wallet</button>
-      </div>
-    </section>
-
-    <section id="page-withdrawals" class="page hidden">
-      <div class="panel">
-        <h2>Withdrawals</h2>
-        <p>Withdrawal requests are not enabled yet.</p>
-        <p class="muted">Payment processing will be added after secure payout services are connected and tested.</p>
-      </div>
-    </section>
-
-    <section id="page-history" class="page hidden">
-      <div class="panel">
-        <h2>Activity history</h2>
-        <p class="muted">Your transaction history will appear here when a secure transaction record system is implemented.</p>
-      </div>
-    </section>
-
-    <section id="page-profile" class="page hidden">
-      <div class="panel">
-        <h2>My profile</h2>
-        <label>Full name</label>
-        <input id="profileName" placeholder="Full name">
-        <label>Email</label>
-        <input id="profileEmail" disabled>
-        <label>Country</label>
-        <select id="profileCountry">
-          <option value="">Select country</option>
-          <option>Nigeria</option><option>Ghana</option><option>Kenya</option>
-          <option>South Africa</option><option>United States</option>
-          <option>United Kingdom</option><option>Canada</option>
-          <option>India</option><option>Other</option>
-        </select>
-        <button class="primary" id="saveProfile" type="button">Save profile</button>
-      </div>
-    </section>
-
-    <section id="page-admin" class="page hidden">
-      <div class="panel">
-        <h2>Admin dashboard</h2>
-        <p class="muted">Owner dashboard</p>
-        <button class="primary" id="refreshAdmin" type="button">Refresh dashboard</button>
-        <div id="adminMessage" class="message hidden"></div>
-        <div id="adminResults"></div>
-      </div>
-    </section>
-  </section>
+ <section id="admin" class="page hidden">
+  <div class="panel">
+   <h2>Owner dashboard</h2>
+   <p class="muted">Member and wallet overview</p>
+   <button class="primary" id="refreshAdmin">Refresh dashboard</button>
+   <div id="adminMsg" class="message hidden"></div>
+   <div id="adminResults"></div>
+   <p class="muted">This dashboard currently provides read-only information. Balance adjustments, task publishing and withdrawal approvals are not enabled.</p>
+  </div>
+ </section>
+</section>
 </main>
-
 <footer>EarnHub · Earn. Complete. Get Rewarded.</footer>
 
 <script>
 (() => {
-  "use strict";
-
-  const SUPABASE_URL = "https://ezjsnwqvuitznxgqlgxf.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_4UuQ0hceB7yO4hr3ckaCYw_L6vxd3SA";
-  const OWNER_EMAIL = "isaacdunmola@gmail.com";
-
-  const $ = id => document.getElementById(id);
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  let currentUser = null;
-  let isOwner = false;
-
-  function message(id, text, bad = false) {
-    const el = $(id);
-    el.textContent = text;
-    el.classList.remove("hidden", "good", "bad");
-    el.classList.add(bad ? "bad" : "good");
-  }
-
-  function clearMessage(id) {
-    $(id).classList.add("hidden");
-  }
-
-  function showAuthMode(mode) {
-    $("loginFields").classList.toggle("hidden", mode !== "login");
-    $("signupFields").classList.toggle("hidden", mode !== "signup");
-    clearMessage("authMessage");
-  }
-
-  function money(value, currency) {
-    const amount = Number(value || 0);
-    const code = currency || "NGN";
-    try {
-      return new Intl.NumberFormat("en", {
-        style: "currency",
-        currency: code
-      }).format(amount);
-    } catch {
-      return code + " " + amount.toFixed(2);
-    }
-  }
-
-  function showPage(page) {
-    if (page === "admin" && !isOwner) {
-      message("appMessage", "Owner access required.", true);
-      return;
-    }
-
-    document.querySelectorAll(".page").forEach(el => el.classList.add("hidden"));
-    const target = $("page-" + page);
-    if (target) target.classList.remove("hidden");
-
-    document.querySelectorAll("#mainNav button").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.page === page);
-    });
-
-    clearMessage("appMessage");
-  }
-
-  async function loadProfile(user) {
-    $("welcomeName").textContent =
-      user.user_metadata?.full_name || user.email?.split("@")[0] || "Member";
-    $("profileEmail").value = user.email || "";
-    $("profileName").value = user.user_metadata?.full_name || "";
-    $("referralCode").textContent = user.id.replaceAll("-", "").slice(0, 8).toUpperCase();
-
-    const { data, error } = await db
-      .from("profiles")
-      .select("full_name,country")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    if (error) {
-      console.error("Profile load:", error.message);
-      return;
-    }
-
-    if (data) {
-      $("profileName").value = data.full_name || "";
-      $("profileCountry").value = data.country || "";
-      $("welcomeName").textContent = data.full_name || "Member";
-    }
-  }
-
-  async function loadWallet() {
-    if (!currentUser) return;
-
-    const { data, error } = await db
-      .from("wallets")
-      .select("available_balance,pending_balance,currency")
-      .eq("user_id", currentUser.id)
-      .maybeSingle();
-
-    if (error) {
-      message("appMessage", "Wallet could not load: " + error.message, true);
-      return;
-    }
-
-    const available = data?.available_balance || 0;
-    const pending = data?.pending_balance || 0;
-    const currency = data?.currency || "NGN";
-
-    $("walletAvailable").textContent = money(available, currency);
-    $("walletPending").textContent = money(pending, currency);
-    $("homeBalance").textContent = money(available, currency);
-  }
-
-  async function enterApp(user) {
-    currentUser = user;
-    isOwner =
-      user.email?.toLowerCase() === OWNER_EMAIL &&
-      user.app_metadata?.role === "owner";
-
-    $("authScreen").classList.add("hidden");
-    $("appScreen").classList.remove("hidden");
-    $("logoutBtn").classList.remove("hidden");
-    $("adminNav").classList.toggle("hidden", !isOwner);
-
-    await loadProfile(user);
-    await loadWallet();
-    showPage("home");
-  }
-
-  async function login() {
-    const email = $("loginEmail").value.trim();
-    const password = $("loginPassword").value;
-
-    if (!email || !password) {
-      message("authMessage", "Enter your email and password.", true);
-      return;
-    }
-
-    $("loginBtn").disabled = true;
-    $("loginBtn").textContent = "Logging in...";
-
-    const { data, error } = await db.auth.signInWithPassword({ email, password });
-
-    $("loginBtn").disabled = false;
-    $("loginBtn").textContent = "Log in";
-
-    if (error) {
-      message("authMessage", error.message, true);
-      return;
-    }
-
-    await enterApp(data.user);
-  }
-
-  async function signup() {
-    const full_name = $("signupName").value.trim();
-    const email = $("signupEmail").value.trim();
-    const country = $("signupCountry").value;
-    const password = $("signupPassword").value;
-
-    if (!full_name || !email || !country || !password) {
-      message("authMessage", "Complete all fields.", true);
-      return;
-    }
-
-    if (password.length < 6) {
-      message("authMessage", "Password must contain at least 6 characters.", true);
-      return;
-    }
-
-    $("signupBtn").disabled = true;
-    $("signupBtn").textContent = "Creating account...";
-
-    const { data, error } = await db.auth.signUp({
-      email,
-      password,
-      options: { data: { full_name, country } }
-    });
-
-    $("signupBtn").disabled = false;
-    $("signupBtn").textContent = "Create account";
-
-    if (error) {
-      message("authMessage", error.message, true);
-      return;
-    }
-
-    if (data.user && data.session) {
-      await db.from("profiles").upsert({
-        id: data.user.id, full_name, country
-      }, { onConflict: "id" });
-      await enterApp(data.user);
-    } else {
-      message("authMessage", "Account created. Check your email to confirm your account, then log in.");
-      showAuthMode("login");
-    }
-  }
-
-  async function saveProfile() {
-    if (!currentUser) return;
-
-    const full_name = $("profileName").value.trim();
-    const country = $("profileCountry").value;
-
-    if (!full_name || !country) {
-      message("appMessage", "Enter your name and select your country.", true);
-      return;
-    }
-
-    const { error } = await db.from("profiles").upsert({
-      id: currentUser.id, full_name, country
-    }, { onConflict: "id" });
-
-    if (error) {
-      message("appMessage", "Profile not saved: " + error.message, true);
-      return;
-    }
-
-    await db.auth.updateUser({ data: { full_name, country } });
-    $("welcomeName").textContent = full_name;
-    message("appMessage", "Profile saved successfully.");
-  }
-
-  async function forgotPassword() {
-    const email = $("loginEmail").value.trim();
-    if (!email) {
-      message("authMessage", "Enter your email address first.", true);
-      return;
-    }
-
-    const { error } = await db.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin
-    });
-
-    if (error) message("authMessage", error.message, true);
-    else message("authMessage", "Password reset instructions have been sent if the email is registered.");
-  }
-
-  async function logout() {
-    await db.auth.signOut();
-    currentUser = null;
-    isOwner = false;
-    $("appScreen").classList.add("hidden");
-    $("logoutBtn").classList.add("hidden");
-    $("authScreen").classList.remove("hidden");
-    showAuthMode("login");
-  }
-
-  async function loadAdmin() {
-    if (!isOwner) return;
-
-    $("refreshAdmin").disabled = true;
-    $("refreshAdmin").textContent = "Loading...";
-    $("adminResults").replaceChildren();
-    clearMessage("adminMessage");
-
-    const { data, error } = await db.functions.invoke("earnhub-admin", {
-      body: {}
-    });
-
-    $("refreshAdmin").disabled = false;
-    $("refreshAdmin").textContent = "Refresh dashboard";
-
-    if (error) {
-      message("adminMessage", "Admin request failed: " + error.message, true);
-      return;
-    }
-
-    if (!data || !data.success) {
-      message("adminMessage", data?.error || "Could not load admin dashboard.", true);
-      return;
-    }
-
-    const summary = document.createElement("p");
-    summary.textContent = "Registered profiles: " + data.totalProfiles;
-    $("adminResults").appendChild(summary);
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Members";
-    $("adminResults").appendChild(heading);
-
-    (data.users || []).forEach(user => {
-      const item = document.createElement("div");
-      item.className = "task";
-      item.textContent = (user.full_name || "Member") + " · " + (user.country || "Country not set");
-      $("adminResults").appendChild(item);
-    });
-
-    const walletHeading = document.createElement("h3");
-    walletHeading.textContent = "Wallet records";
-    $("adminResults").appendChild(walletHeading);
-
-    (data.wallets || []).forEach(wallet => {
-      const item = document.createElement("div");
-      item.className = "task";
-      item.textContent = money(wallet.available_balance, wallet.currency) +
-        " available · " + money(wallet.pending_balance, wallet.currency) + " pending";
-      $("adminResults").appendChild(item);
-    });
-
-    message("adminMessage", "Admin dashboard loaded.");
-  }
-
-  $("loginBtn").addEventListener("click", login);
-  $("signupBtn").addEventListener("click", signup);
-  $("showSignup").addEventListener("click", () => showAuthMode("signup"));
-  $("showLogin").addEventListener("click", () => showAuthMode("login"));
-  $("forgotBtn").addEventListener("click", forgotPassword);
-  $("logoutBtn").addEventListener("click", logout);
-  $("saveProfile").addEventListener("click", saveProfile);
-  $("refreshWallet").addEventListener("click", loadWallet);
-  $("refreshAdmin").addEventListener("click", loadAdmin);
-
-  $("copyReferral").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText($("referralCode").textContent);
-      message("appMessage", "Referral code copied.");
-    } catch {
-      message("appMessage", "Copy not available in this browser. Select the code and copy it manually.", true);
-    }
-  });
-
-  $("mainNav").addEventListener("click", event => {
-    const button = event.target.closest("button[data-page]");
-    if (button) showPage(button.dataset.page);
-  });
-
-  document.addEventListener("click", event => {
-    const button = event.target.closest("button[data-go]");
-    if (button) showPage(button.dataset.go);
-  });
-
-  async function start() {
-    const { data, error } = await db.auth.getSession();
-
-    if (error) {
-      message("authMessage", error.message, true);
-      return;
-    }
-
-    if (data.session?.user) {
-      await enterApp(data.session.user);
-    }
-  }
-
-  start().catch(error => {
-    console.error(error);
-    message("authMessage", "The app could not start: " + error.message, true);
-  });
-
+"use strict";
+
+const URL="https://ezjsnwqvuitznxgqlgxf.supabase.co";
+const KEY="sb_publishable_4UuQ0hceB7yO4hr3ckaCYw_L6vxd3SA";
+const OWNER="isaacdunmola@gmail.com";
+const db=window.supabase.createClient(URL,KEY);
+const $=id=>document.getElementById(id);
+let user=null,isOwner=false;
+
+function say(id,text,error=false){
+ const el=$(id);el.textContent=text;el.classList.remove("hidden","error");
+ if(error)el.classList.add("error");
+}
+function clear(id){$(id).classList.add("hidden")}
+function money(value,currency="NGN"){
+ try{return new Intl.NumberFormat("en",{style:"currency",currency:currency||"NGN"}).format(Number(value||0))}
+ catch{return (currency||"NGN")+" "+Number(value||0).toFixed(2)}
+}
+function page(name){
+ if(name==="admin"&&!isOwner){say("appMsg","Owner access required.",true);return}
+ document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+ $(name).classList.remove("hidden");
+ document.querySelectorAll("#navigation button").forEach(x=>x.classList.toggle("active",x.dataset.page===name));
+ clear("appMsg");
+}
+async function loadWallet(){
+ if(!user)return;
+ const {data,error}=await db.from("wallets")
+ .select("available_balance,pending_balance,currency")
+ .eq("user_id",user.id).maybeSingle();
+ if(error){say("appMsg","Wallet error: "+error.message,true);return}
+ const currency=data?.currency||"NGN";
+ const a=money(data?.available_balance,currency);
+ const p=money(data?.pending_balance,currency);
+ $("available").textContent=a;$("pending").textContent=p;
+ $("homeBalance").textContent=a;$("withdrawBalance").textContent=a;
+}
+async function loadProfile(){
+ $("profileEmail").value=user.email||"";
+ $("refCode").textContent=user.id.replaceAll("-","").slice(0,8).toUpperCase();
+ const {data,error}=await db.from("profiles").select("full_name,country").eq("id",user.id).maybeSingle();
+ if(error){console.error(error.message);return}
+ $("profileName").value=data?.full_name||user.user_metadata?.full_name||"";
+ $("profileCountry").value=data?.country||user.user_metadata?.country||"";
+ $("memberName").textContent=data?.full_name||user.email?.split("@")[0]||"Member";
+}
+async function enter(u){
+ user=u;
+ isOwner=u.email?.toLowerCase()===OWNER&&u.app_metadata?.role==="owner";
+ $("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");
+ $("logout").classList.remove("hidden");$("adminButton").classList.toggle("hidden",!isOwner);
+ await loadProfile();await loadWallet();page("home");
+}
+async function login(){
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){say("authMsg","Enter your email and password.",true);return}
+ $("login").disabled=true;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ $("login").disabled=false;
+ if(error){say("authMsg",error.message,true);return}
+ await enter(data.user);
+}
+async function signup(){
+ const full_name=$("newName").value.trim(),email=$("newEmail").value.trim();
+ const country=$("newCountry").value,password=$("newPassword").value;
+ if(!full_name||!email||!country||!password){say("authMsg","Complete all fields.",true);return}
+ if(password.length<6){say("authMsg","Password must be at least 6 characters.",true);return}
+ $("signup").disabled=true;
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name,country}}});
+ $("signup").disabled=false;
+ if(error){say("authMsg",error.message,true);return}
+ if(data.session&&data.user){
+  const result=await db.from("profiles").upsert({id:data.user.id,full_name,country},{onConflict:"id"});
+  if(result.error){say("authMsg","Account created, but profile save failed: "+result.error.message,true);return}
+  await enter(data.user);
+ }else{
+  say("authMsg","Account created. Check your email to confirm, then log in.");
+  $("signupForm").classList.add("hidden");$("loginForm").classList.remove("hidden");
+ }
+}
+async function saveProfile(){
+ const full_name=$("profileName").value.trim(),country=$("profileCountry").value;
+ if(!full_name||!country){say("appMsg","Enter your name and country.",true);return}
+ const {error}=await db.from("profiles").upsert({id:user.id,full_name,country},{onConflict:"id"});
+ if(error){say("appMsg","Profile could not be saved: "+error.message,true);return}
+ await db.auth.updateUser({data:{full_name,country}});
+ $("memberName").textContent=full_name;say("appMsg","Profile saved successfully.");
+}
+async function forgot(){
+ const email=$("email").value.trim();
+ if(!email){say("authMsg","Enter your email first.",true);return}
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
+ if(error)say("authMsg",error.message,true);else say("authMsg","If this email is registered, reset instructions have been sent.");
+}
+async function logout(){
+ await db.auth.signOut();user=null;isOwner=false;
+ $("dashboard").classList.add("hidden");$("logout").classList.add("hidden");$("auth").classList.remove("hidden");
+}
+async function admin(){
+ if(!isOwner)return;
+ $("refreshAdmin").disabled=true;$("adminResults").replaceChildren();clear("adminMsg");
+ const {data,error}=await db.functions.invoke("earnhub-admin",{body:{}});
+ $("refreshAdmin").disabled=false;
+ if(error){say("adminMsg","Admin request failed: "+error.message,true);return}
+ if(!data?.success){say("adminMsg",data?.error||"Admin data unavailable.",true);return}
+ const summary=document.createElement("p");
+ summary.textContent="Registered profiles: "+data.totalProfiles;
+ $("adminResults").appendChild(summary);
+ const heading=document.createElement("h3");heading.textContent="Members";$("adminResults").appendChild(heading);
+ (data.users||[]).forEach(u=>{
+  const div=document.createElement("div");div.className="task";
+  div.textContent=(u.full_name||"Member")+" · "+(u.country||"Country not set");
+  $("adminResults").appendChild(div);
+ });
+ const wh=document.createElement("h3");wh.textContent="Wallet overview";$("adminResults").appendChild(wh);
+ (data.wallets||[]).forEach(w=>{
+  const div=document.createElement("div");div.className="task";
+  div.textContent=money(w.available_balance,w.currency)+" available · "+money(w.pending_balance,w.currency)+" pending";
+  $("adminResults").appendChild(div);
+ });
+ say("adminMsg","Dashboard loaded successfully.");
+}
+$("login").addEventListener("click",login);
+$("signup").addEventListener("click",signup);
+$("showSignup").addEventListener("click",()=>{$("loginForm").classList.add("hidden");$("signupForm").classList.remove("hidden");clear("authMsg")});
+$("showLogin").addEventListener("click",()=>{$("signupForm").classList.add("hidden");$("loginForm").classList.remove("hidden");clear("authMsg")});
+$("forgot").addEventListener("click",forgot);
+$("logout").addEventListener("click",logout);
+$("saveProfile").addEventListener("click",saveProfile);
+$("refreshWallet").addEventListener("click",loadWallet);
+$("refreshAdmin").addEventListener("click",admin);
+$("navigation").addEventListener("click",e=>{
+ const b=e.target.closest("[data-page]");if(b)page(b.dataset.page);
+});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-go]");if(b)page(b.dataset.go);
+});
+$("copyCode").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText($("refCode").textContent);say("appMsg","Referral code copied.")}
+ catch{say("appMsg","Select and copy your referral code manually.",true)}
+});
+db.auth.getSession().then(({data,error})=>{
+ if(error){say("authMsg",error.message,true);return}
+ if(data.session?.user)enter(data.session.user);
+}).catch(e=>say("authMsg","App startup error: "+e.message,true));
 })();
 </script>
 </body>
-  </html>
-  
+</html>
