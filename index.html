@@ -3,149 +3,231 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EarnHub - Earn. Complete. Get Rewarded.</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+:root{--navy:#101d3a;--green:#16b879;--bg:#f4f7fb;--muted:#718096}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6fa;color:#172338;font-family:Arial,sans-serif}
-header{background:#10233f;color:white;padding:25px 20px;border-radius:0 0 22px 22px}
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#40d69a}
-.balance{background:#203b5c;padding:20px;border-radius:16px;margin-top:22px}
-.balance small{color:#c5d4e5}
-.amount{font-size:30px;font-weight:bold;margin:8px 0}
-main{padding:18px;max-width:550px;margin:auto}
-h3{margin-top:25px}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.actions button{background:white;border:1px solid #e3e9f0;padding:15px 5px;border-radius:13px;font-weight:bold;color:#10233f}
-.card{background:white;padding:17px;border-radius:15px;margin:12px 0;border:1px solid #e4eaf0}
-.card p{color:#718096;font-size:13px}
-.reward{color:#159866;font-weight:bold}
-button{cursor:pointer}
-.primary{background:#16a36a;color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:bold}
-nav{position:fixed;bottom:0;background:white;width:100%;display:flex;justify-content:space-around;padding:14px 3px;border-top:1px solid #ddd}
-nav button{border:0;background:white;color:#10233f;font-weight:bold}
-section{display:none;padding-bottom:75px}
-section.active{display:block}
-.notice{background:#fff4d8;padding:12px;border-radius:10px;font-size:12px;margin-top:15px}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:9px}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#18243a}
+header{background:var(--navy);color:white;padding:20px}
+.brand{font-size:24px;font-weight:800}
+.brand span{color:var(--green)}
+header p{margin:6px 0 0;color:#d4deed;font-size:13px}
+main{max-width:850px;margin:24px auto;padding:0 15px}
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:16px;box-shadow:0 4px 18px #14213b0d}
+h2{margin-top:0;color:var(--navy)}
+input{width:100%;padding:14px;margin:7px 0 12px;border:1px solid #dce3ed;border-radius:9px;font-size:15px}
+button{border:0;border-radius:9px;padding:13px 17px;background:var(--green);color:white;font-weight:bold;font-size:15px;cursor:pointer}
+button.secondary{background:var(--navy)}
+button.light{background:#eaf8f2;color:#087d50}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.small{font-size:13px;color:var(--muted)}
+.notice{padding:12px;border-radius:9px;background:#eef5ff;color:#23446c;font-size:14px;margin:12px 0}
+.error{background:#fff0f0;color:#a22}
+.success{background:#eaf8f2;color:#087d50}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#f2f7fb;padding:15px;border-radius:12px}
+.stat strong{display:block;font-size:20px;color:var(--green);margin-top:8px}
+.task{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #edf0f5;padding:13px 0}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:520px){.stats{grid-template-columns:1fr}.task{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">Earn<span>Hub</span></div>
-<p>Earn. Complete. Get Rewarded.</p>
-<div class="balance">
-<small>Available demo balance</small>
-<div class="amount">₦12,500.00</div>
-<small>Pending: ₦2,000 | Lifetime: ₦18,500</small>
-</div>
+  <div class="brand">Earn<span>Hub</span></div>
+  <p>Earn. Complete. Get Rewarded.</p>
 </header>
+
 <main>
-<section id="home" class="active">
-<h3>Welcome to EarnHub!</h3>
-<div class="actions">
-<button onclick="show('tasks')">📋<br>Tasks</button>
-<button onclick="show('wallet')">💳<br>Wallet</button>
-<button onclick="show('refer')">👥<br>Refer</button>
-</div>
-<h3>Recommended tasks</h3>
-<div id="recommended"></div>
-<div class="notice">Demo version: balances and rewards are illustrative, not real money.</div>
-</section>
+  <div id="message" class="notice hidden"></div>
 
-<section id="tasks">
-<h3>Available earning opportunities</h3>
-<div id="tasklist"></div>
-</section>
+  <section id="authCard" class="card">
+    <h2 id="authTitle">Create your EarnHub account</h2>
+    <p class="small">Join EarnHub and explore available earning opportunities.</p>
 
-<section id="wallet">
-<h3>My Wallet</h3>
-<div class="card">
-<p>Available demo balance</p>
-<div class="amount">₦12,500</div>
-<p>Pending rewards: ₦2,000</p>
-</div>
-<div class="card">
-<h3>Withdrawal details</h3>
-<label>Payment method</label>
-<select>
-<option>Bank transfer</option>
-<option>Mobile money</option>
-</select>
-<label>Country</label>
-<input placeholder="Your country">
-<label>Account holder</label>
-<input placeholder="Account name">
-<label>Account details</label>
-<input placeholder="Demo only - do not enter real details">
-<button class="primary" onclick="alert('Demo only. Payments are not connected yet.')">Request withdrawal</button>
-</div>
-</section>
+    <div id="nameField">
+      <label>Full name</label>
+      <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
+    </div>
 
-<section id="refer">
-<h3>Invite friends</h3>
-<div class="card">
-<p>Your referral code</p>
-<h2>EARN-ALEX</h2>
-<button class="primary" onclick="navigator.clipboard?.writeText('EARN-ALEX')">Copy code</button>
-<p>Rewards are only issued for genuine, verified referrals who complete qualifying activities.</p>
-</div>
-</section>
+    <label>Email address</label>
+    <input id="email" type="email" placeholder="Enter your email" autocomplete="email">
 
-<section id="profile">
-<h3>My Profile</h3>
-<div class="card">
-<p>Demo user: Alex Morgan</p>
-<label>Country</label>
-<input placeholder="Your country">
-<label>Preferred currency</label>
-<select>
-<option>NGN</option>
-<option>USD</option>
-<option>GBP</option>
-<option>GHS</option>
-<option>KES</option>
-</select>
-</div>
-</section>
+    <label>Password</label>
+    <input id="password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+
+    <div class="actions">
+      <button id="submitBtn" onclick="handleAuth()">Create account</button>
+      <button class="secondary" id="switchBtn" onclick="switchMode()">I already have an account</button>
+    </div>
+
+    <p><button class="light" onclick="forgotPassword()">Forgot password?</button></p>
+    <p class="small">By registering, you agree to use EarnHub honestly and follow its rules.</p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="card">
+      <h2>Welcome, <span id="userName">Member</span>!</h2>
+      <p class="small" id="userEmail"></p>
+      <div class="notice">Your account is connected. Welcome to EarnHub.</div>
+      <div class="stats">
+        <div class="stat">Available balance<strong>₦0.00</strong></div>
+        <div class="stat">Pending rewards<strong>₦0.00</strong></div>
+        <div class="stat">Lifetime earnings<strong>₦0.00</strong></div>
+      </div>
+      <p class="small">These are starting balances, not real earnings.</p>
+    </div>
+
+    <div class="card">
+      <h2>Available opportunities</h2>
+      <div class="task"><div><strong>Surveys</strong><p class="small">Survey opportunities will appear here when providers are connected.</p></div><span class="small">Coming soon</span></div>
+      <div class="task"><div><strong>Microtasks</strong><p class="small">Simple online tasks and activities.</p></div><span class="small">Coming soon</span></div>
+      <div class="task"><div><strong>Website testing</strong><p class="small">Test websites and share feedback.</p></div><span class="small">Coming soon</span></div>
+      <div class="task"><div><strong>Sponsored activities</strong><p class="small">Participate in approved promotions.</p></div><span class="small">Coming soon</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Your account</h2>
+      <p class="small">Email: <span id="profileEmail"></span></p>
+      <p class="small">Your account is currently in testing mode.</p>
+      <button class="secondary" onclick="logout()">Log out</button>
+    </div>
+  </section>
 </main>
 
-<nav>
-<button onclick="show('home')">🏠<br>Home</button>
-<button onclick="show('tasks')">📋<br>Tasks</button>
-<button onclick="show('wallet')">💰<br>Wallet</button>
-<button onclick="show('refer')">👥<br>Refer</button>
-<button onclick="show('profile')">👤<br>Profile</button>
-</nav>
+<footer>EarnHub © 2026 · Earn. Complete. Get Rewarded.</footer>
 
 <script>
-const tasks=[
-["Paid survey","Answer market research questions","₦500"],
-["Website testing","Test a website and share feedback","₦1,000"],
-["Micro jobs","Complete simple online assignments","₦750"],
-["Sponsored activity","Complete approved promotional activities","₦300"],
-["Freelance work","Complete a short transcription assignment","₦1,500"]
-];
+const SUPABASE_URL = "https://ezjsnwqvuitznxgqlgxf.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_4UuQ0hceB7yO4hr3ckaCYw_L6vxd3SA";
 
-function makeTask(t){
-return `<div class="card">
-<b>${t[0]}</b>
-<p>${t[1]}</p>
-<div class="reward">${t[2]} sample reward</div>
-<br>
-<button class="primary" onclick="alert('Demo task only. No real payment is available.')">View task</button>
-</div>`;
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let mode = "signup";
+
+function showMessage(message, type="notice") {
+  const box = document.getElementById("message");
+  box.textContent = message;
+  box.className = "notice " + type;
+  box.classList.remove("hidden");
 }
 
-document.getElementById('tasklist').innerHTML=tasks.map(makeTask).join('');
-document.getElementById('recommended').innerHTML=tasks.slice(0,2).map(makeTask).join('');
-
-function show(id){
-document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
+function switchMode() {
+  mode = mode === "signup" ? "login" : "signup";
+  document.getElementById("authTitle").textContent =
+    mode === "signup" ? "Create your EarnHub account" : "Log in to EarnHub";
+  document.getElementById("submitBtn").textContent =
+    mode === "signup" ? "Create account" : "Log in";
+  document.getElementById("switchBtn").textContent =
+    mode === "signup" ? "I already have an account" : "Create a new account";
+  document.getElementById("nameField").classList.toggle("hidden", mode === "login");
+  document.getElementById("message").classList.add("hidden");
 }
+
+async function handleAuth() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const fullName = document.getElementById("fullName").value.trim();
+  const button = document.getElementById("submitBtn");
+
+  if (!email || !password) {
+    showMessage("Please enter your email and password.", "error");
+    return;
+  }
+  if (password.length < 6) {
+    showMessage("Your password must contain at least 6 characters.", "error");
+    return;
+  }
+  if (mode === "signup" && !fullName) {
+    showMessage("Please enter your full name.", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Please wait...";
+
+  try {
+    if (mode === "signup") {
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName },
+          emailRedirectTo: window.location.origin + window.location.pathname
+        }
+      });
+      if (error) throw error;
+
+      if (data.session) {
+        showMessage("Your account has been created!", "success");
+        await loadDashboard(data.user);
+      } else {
+        showMessage("Registration received. Check your email and tap the verification link before logging in.", "success");
+      }
+    } else {
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      showMessage("Login successful!", "success");
+      await loadDashboard(data.user);
+    }
+  } catch (error) {
+    showMessage(error.message || "Something went wrong. Please try again.", "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = mode === "signup" ? "Create account" : "Log in";
+  }
+}
+
+async function forgotPassword() {
+  const email = document.getElementById("email").value.trim();
+  if (!email) {
+    showMessage("Enter your email address first.", "error");
+    return;
+  }
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+  if (error) showMessage(error.message, "error");
+  else showMessage("If an account exists for this email, a password reset link will be sent.", "success");
+}
+
+async function loadDashboard(user) {
+  if (!user) return;
+  const name = user.user_metadata?.full_name || user.email?.split("@")[0] || "Member";
+  document.getElementById("userName").textContent = name;
+  document.getElementById("userEmail").textContent = user.email || "";
+  document.getElementById("profileEmail").textContent = user.email || "";
+  document.getElementById("authCard").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+}
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("authCard").classList.remove("hidden");
+  showMessage("You have logged out successfully.", "success");
+}
+
+async function startApp() {
+  const { data, error } = await db.auth.getSession();
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+  if (data.session) await loadDashboard(data.session.user);
+}
+
+startApp();
 </script>
 </body>
 </html>
