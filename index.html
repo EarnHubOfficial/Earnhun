@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,6 +32,7 @@ nav button.active{background:var(--navy);color:white}
 .error{background:#fff0f0;color:#a32929}
 .auth{max-width:440px;margin:30px auto}
 footer{text-align:center;padding:20px;color:var(--muted)}
+.notice{padding:13px;border-radius:9px;background:#fff7e6;color:#805400;line-height:1.5;margin:12px 0}
 </style>
 </head>
 <body>
@@ -95,32 +95,16 @@ footer{text-align:center;padding:20px;color:var(--muted)}
   <div class="panel">
    <h2>Explore earning opportunities</h2>
    <p class="muted">These are independent platforms. Create an account with each provider and check its eligibility, task availability and payment rules. External earnings are not automatically credited to your EarnHub wallet.</p>
-   <div class="task">
-    <h3>OpinionPadi</h3>
-    <p class="muted">Explore surveys and other research opportunities. Availability and rewards depend on your eligibility.</p>
-    <a href="https://opinionpadi.com/" target="_blank" rel="noopener">Visit OpinionPadi</a>
-   </div>
-   <div class="task">
-    <h3>uTest</h3>
-    <p class="muted">Join a software testing community. Apply for suitable website and app testing projects.</p>
-    <a href="https://www.utest.com/signup/personal" target="_blank" rel="noopener">Join uTest</a>
-   </div>
-   <div class="task">
-    <h3>Microworkers</h3>
-    <p class="muted">Explore small online jobs. Check country eligibility and withdrawal requirements before starting.</p>
-    <a href="https://www.microworkers.com/signup.php" target="_blank" rel="noopener">Visit Microworkers</a>
-   </div>
-   <div class="task">
-    <h3>EarnHub opportunities</h3>
-    <p class="muted">This section is reserved for tasks funded by businesses that partner directly with EarnHub. No unfunded tasks will be advertised as payable.</p>
-   </div>
+   <div class="task"><h3>OpinionPadi</h3><p class="muted">Explore surveys and other research opportunities. Availability and rewards depend on your eligibility.</p><a href="https://opinionpadi.com/" target="_blank" rel="noopener">Visit OpinionPadi</a></div>
+   <div class="task"><h3>uTest</h3><p class="muted">Join a software testing community. Apply for suitable website and app testing projects.</p><a href="https://www.utest.com/signup/personal" target="_blank" rel="noopener">Join uTest</a></div>
+   <div class="task"><h3>Microworkers</h3><p class="muted">Explore small online jobs. Check country eligibility and withdrawal requirements before starting.</p><a href="https://www.microworkers.com/signup.php" target="_blank" rel="noopener">Visit Microworkers</a></div>
+   <div class="task"><h3>EarnHub opportunities</h3><p class="muted">This section is reserved for tasks funded by businesses that partner directly with EarnHub. No unfunded tasks will be advertised as payable.</p></div>
   </div>
  </section>
 
  <section id="referrals" class="page hidden">
   <div class="panel">
-   <h2>Invite friends</h2>
-   <p class="muted">Your personal referral code:</p>
+   <h2>Invite friends</h2><p class="muted">Your personal referral code:</p>
    <div class="balance"><strong id="refCode">Loading...</strong></div>
    <button class="primary" id="copyCode">Copy referral code</button>
    <p class="muted">Referral tracking and reward payments are not activated yet. Sharing this code does not currently generate a reward.</p>
@@ -141,18 +125,35 @@ footer{text-align:center;padding:20px;color:var(--muted)}
 
  <section id="withdrawals" class="page hidden">
   <div class="panel">
-   <h2>Withdrawals</h2>
+   <h2>Withdrawal methods</h2>
    <p>Your available balance is <strong id="withdrawBalance">₦0.00</strong>.</p>
-   <p class="muted">Withdrawals are not yet enabled. We must first connect and test a supported payout provider and secure withdrawal processing. Do not send bank details through this page.</p>
+   <label for="withdrawMethod">Choose a payout method</label>
+   <select id="withdrawMethod">
+    <option value="">Select withdrawal method</option>
+    <option value="bank">Nigerian bank transfer</option>
+    <option value="paypal">PayPal</option>
+    <option value="payoneer">Payoneer</option>
+    <option value="wise">Wise</option>
+   </select>
+   <div id="bankFields" class="hidden">
+    <label>Bank name</label><input id="bankName" placeholder="Your bank name">
+    <label>Account name</label><input id="bankAccountName" placeholder="Name on bank account">
+    <label>Account number</label><input id="bankAccountNumber" inputmode="numeric" placeholder="10-digit account number">
+   </div>
+   <div id="paypalFields" class="hidden">
+    <label>PayPal email</label><input id="paypalEmail" type="email" placeholder="Email linked to PayPal">
+   </div>
+   <div id="payoneerFields" class="hidden">
+    <label>Payoneer email</label><input id="payoneerEmail" type="email" placeholder="Email linked to Payoneer">
+   </div>
+   <div id="wiseFields" class="hidden">
+    <label>Wise email or account identifier</label><input id="wiseIdentifier" placeholder="Your Wise account email or identifier">
+   </div>
+   <div class="notice"><strong>Withdrawals are not active yet.</strong> This page displays the supported method choices only. It does not submit a withdrawal, store your payout details, or transfer money. Do not enter real bank or payment-account details until secure withdrawal processing is connected and tested.</div>
   </div>
  </section>
 
- <section id="history" class="page hidden">
-  <div class="panel">
-   <h2>Transaction history</h2>
-   <p class="muted">Your current database does not yet have a transaction ledger. This page will show verified deposits, task credits and withdrawals once that system is implemented.</p>
-  </div>
- </section>
+ <section id="history" class="page hidden"><div class="panel"><h2>Transaction history</h2><p class="muted">Your current database does not yet have a transaction ledger. This page will show verified deposits, task credits and withdrawals once that system is implemented.</p></div></section>
 
  <section id="profile" class="page hidden">
   <div class="panel">
@@ -169,11 +170,9 @@ footer{text-align:center;padding:20px;color:var(--muted)}
 
  <section id="admin" class="page hidden">
   <div class="panel">
-   <h2>Owner dashboard</h2>
-   <p class="muted">Member and wallet overview</p>
+   <h2>Owner dashboard</h2><p class="muted">Member and wallet overview</p>
    <button class="primary" id="refreshAdmin">Refresh dashboard</button>
-   <div id="adminMsg" class="message hidden"></div>
-   <div id="adminResults"></div>
+   <div id="adminMsg" class="message hidden"></div><div id="adminResults"></div>
    <p class="muted">This dashboard currently provides read-only information. Balance adjustments, task publishing and withdrawal approvals are not enabled.</p>
   </div>
  </section>
@@ -184,7 +183,6 @@ footer{text-align:center;padding:20px;color:var(--muted)}
 <script>
 (() => {
 "use strict";
-
 const URL="https://ezjsnwqvuitznxgqlgxf.supabase.co";
 const KEY="sb_publishable_4UuQ0hceB7yO4hr3ckaCYw_L6vxd3SA";
 const OWNER="isaacdunmola@gmail.com";
@@ -210,15 +208,10 @@ function page(name){
 }
 async function loadWallet(){
  if(!user)return;
- const {data,error}=await db.from("wallets")
- .select("available_balance,pending_balance,currency")
- .eq("user_id",user.id).maybeSingle();
+ const {data,error}=await db.from("wallets").select("available_balance,pending_balance,currency").eq("user_id",user.id).maybeSingle();
  if(error){say("appMsg","Wallet error: "+error.message,true);return}
- const currency=data?.currency||"NGN";
- const a=money(data?.available_balance,currency);
- const p=money(data?.pending_balance,currency);
- $("available").textContent=a;$("pending").textContent=p;
- $("homeBalance").textContent=a;$("withdrawBalance").textContent=a;
+ const currency=data?.currency||"NGN",a=money(data?.available_balance,currency),p=money(data?.pending_balance,currency);
+ $("available").textContent=a;$("pending").textContent=p;$("homeBalance").textContent=a;$("withdrawBalance").textContent=a;
 }
 async function loadProfile(){
  $("profileEmail").value=user.email||"";
@@ -230,50 +223,42 @@ async function loadProfile(){
  $("memberName").textContent=data?.full_name||user.email?.split("@")[0]||"Member";
 }
 async function enter(u){
- user=u;
- isOwner=u.email?.toLowerCase()===OWNER&&u.app_metadata?.role==="owner";
- $("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");
- $("logout").classList.remove("hidden");$("adminButton").classList.toggle("hidden",!isOwner);
+ user=u;isOwner=u.email?.toLowerCase()===OWNER&&u.app_metadata?.role==="owner";
+ $("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logout").classList.remove("hidden");
+ $("adminButton").classList.toggle("hidden",!isOwner);
  await loadProfile();await loadWallet();page("home");
 }
 async function login(){
  const email=$("email").value.trim(),password=$("password").value;
  if(!email||!password){say("authMsg","Enter your email and password.",true);return}
  $("login").disabled=true;
- const {data,error}=await db.auth.signInWithPassword({email,password});
- $("login").disabled=false;
- if(error){say("authMsg",error.message,true);return}
- await enter(data.user);
+ const {data,error}=await db.auth.signInWithPassword({email,password});$("login").disabled=false;
+ if(error){say("authMsg",error.message,true);return}await enter(data.user);
 }
 async function signup(){
- const full_name=$("newName").value.trim(),email=$("newEmail").value.trim();
- const country=$("newCountry").value,password=$("newPassword").value;
+ const full_name=$("newName").value.trim(),email=$("newEmail").value.trim(),country=$("newCountry").value,password=$("newPassword").value;
  if(!full_name||!email||!country||!password){say("authMsg","Complete all fields.",true);return}
  if(password.length<6){say("authMsg","Password must be at least 6 characters.",true);return}
  $("signup").disabled=true;
- const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name,country}}});
- $("signup").disabled=false;
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name,country}}});$("signup").disabled=false;
  if(error){say("authMsg",error.message,true);return}
  if(data.session&&data.user){
   const result=await db.from("profiles").upsert({id:data.user.id,full_name,country},{onConflict:"id"});
   if(result.error){say("authMsg","Account created, but profile save failed: "+result.error.message,true);return}
   await enter(data.user);
- }else{
-  say("authMsg","Account created. Check your email to confirm, then log in.");
-  $("signupForm").classList.add("hidden");$("loginForm").classList.remove("hidden");
- }
+ }else{say("authMsg","Account created. Check your email to confirm, then log in.");$("signupForm").classList.add("hidden");$("loginForm").classList.remove("hidden")}
 }
 async function saveProfile(){
  const full_name=$("profileName").value.trim(),country=$("profileCountry").value;
  if(!full_name||!country){say("appMsg","Enter your name and country.",true);return}
  const {error}=await db.from("profiles").upsert({id:user.id,full_name,country},{onConflict:"id"});
  if(error){say("appMsg","Profile could not be saved: "+error.message,true);return}
- await db.auth.updateUser({data:{full_name,country}});
+ const update=await db.auth.updateUser({data:{full_name,country}});
+ if(update.error){say("appMsg","Profile saved, but account metadata update failed: "+update.error.message,true);return}
  $("memberName").textContent=full_name;say("appMsg","Profile saved successfully.");
 }
 async function forgot(){
- const email=$("email").value.trim();
- if(!email){say("authMsg","Enter your email first.",true);return}
+ const email=$("email").value.trim();if(!email){say("authMsg","Enter your email first.",true);return}
  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
  if(error)say("authMsg",error.message,true);else say("authMsg","If this email is registered, reset instructions have been sent.");
 }
@@ -284,25 +269,15 @@ async function logout(){
 async function admin(){
  if(!isOwner)return;
  $("refreshAdmin").disabled=true;$("adminResults").replaceChildren();clear("adminMsg");
- const {data,error}=await db.functions.invoke("earnhub-admin",{body:{}});
+ const {data,error}=await db.functions.invoke("earnhub-admin-v2",{body:{}});
  $("refreshAdmin").disabled=false;
  if(error){say("adminMsg","Admin request failed: "+error.message,true);return}
  if(!data?.success){say("adminMsg",data?.error||"Admin data unavailable.",true);return}
- const summary=document.createElement("p");
- summary.textContent="Registered profiles: "+data.totalProfiles;
- $("adminResults").appendChild(summary);
+ const summary=document.createElement("p");summary.textContent="Registered profiles: "+data.totalProfiles;$("adminResults").appendChild(summary);
  const heading=document.createElement("h3");heading.textContent="Members";$("adminResults").appendChild(heading);
- (data.users||[]).forEach(u=>{
-  const div=document.createElement("div");div.className="task";
-  div.textContent=(u.full_name||"Member")+" · "+(u.country||"Country not set");
-  $("adminResults").appendChild(div);
- });
+ (data.users||[]).forEach(u=>{const div=document.createElement("div");div.className="task";div.textContent=(u.full_name||"Member")+" · "+(u.country||"Country not set");$("adminResults").appendChild(div)});
  const wh=document.createElement("h3");wh.textContent="Wallet overview";$("adminResults").appendChild(wh);
- (data.wallets||[]).forEach(w=>{
-  const div=document.createElement("div");div.className="task";
-  div.textContent=money(w.available_balance,w.currency)+" available · "+money(w.pending_balance,w.currency)+" pending";
-  $("adminResults").appendChild(div);
- });
+ (data.wallets||[]).forEach(w=>{const div=document.createElement("div");div.className="task";div.textContent=money(w.available_balance,w.currency)+" available · "+money(w.pending_balance,w.currency)+" pending";$("adminResults").appendChild(div)});
  say("adminMsg","Dashboard loaded successfully.");
 }
 $("login").addEventListener("click",login);
@@ -314,11 +289,13 @@ $("logout").addEventListener("click",logout);
 $("saveProfile").addEventListener("click",saveProfile);
 $("refreshWallet").addEventListener("click",loadWallet);
 $("refreshAdmin").addEventListener("click",admin);
-$("navigation").addEventListener("click",e=>{
- const b=e.target.closest("[data-page]");if(b)page(b.dataset.page);
-});
-document.addEventListener("click",e=>{
- const b=e.target.closest("[data-go]");if(b)page(b.dataset.go);
+$("navigation").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)page(b.dataset.page)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)page(b.dataset.go)});
+$("withdrawMethod").addEventListener("change",()=>{
+ ["bankFields","paypalFields","payoneerFields","wiseFields"].forEach(id=>$(id).classList.add("hidden"));
+ const selected=$("withdrawMethod").value;
+ const target={bank:"bankFields",paypal:"paypalFields",payoneer:"payoneerFields",wise:"wiseFields"}[selected];
+ if(target)$(target).classList.remove("hidden");
 });
 $("copyCode").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText($("refCode").textContent);say("appMsg","Referral code copied.")}
@@ -331,4 +308,5 @@ db.auth.getSession().then(({data,error})=>{
 })();
 </script>
 </body>
-</html>
+ </html>
+ 
